@@ -1,0 +1,23 @@
+date,course,department,semester,exam_type,is_final,day_of_week
+2026-03-29,ENS 208,ENS,Spring 2026,Midterm 1,0,Sunday
+2026-04-04,IE 303,IE,Spring 2026,Midterm 1,0,Saturday
+2026-04-05,MATH 204,MATH,Spring 2026,Midterm 1,0,Sunday
+2026-04-05,MKTG 301,MKTG,Spring 2026,Midterm 1,0,Sunday
+2026-04-08,DSA 201,DSA,Spring 2026,Midterm 1,0,Wednesday
+2026-04-12,MATH 203,MATH,Spring 2026,Midterm 1,0,Sunday
+2026-05-03,ENS 208,ENS,Spring 2026,Midterm 2,0,Sunday
+2026-05-09,MATH 203,MATH,Spring 2026,Midterm 2,0,Saturday
+2026-05-10,MATH 204,MATH,Spring 2026,Midterm 2,0,Sunday
+2026-05-12,IE 303,IE,Spring 2026,Midterm 2,0,Tuesday
+2026-05-17,MKTG 301,MKTG,Spring 2026,Final,1,Sunday
+2026-06-01,MATH 204,MATH,Spring 2026,Final,1,Monday
+2026-06-02,IE 303,IE,Spring 2026,Final,1,Tuesday
+2026-06-03,MATH 203,MATH,Spring 2026,Final,1,Wednesday
+2026-06-05,ENS 208,ENS,Spring 2026,Final,1,Friday
+2026-06-10,DSA 201,DSA,Spring 2026,Final,1,Wednesday
+2026-11-08,IE 311,IE,Fall 2026,Midterm 1,0,Sunday
+2026-11-15,DSA 210,DSA,Fall 2026,Midterm 1,0,Sunday
+2026-11-21,ACC 201,ACC,Fall 2026,Midterm 1,0,Saturday
+2026-11-28,IE 404,IE,Fall 2026,Midterm 1,0,Saturday
+2026-11-28,MATH 306,MATH,Fall 2026,Midterm 1,0,Saturday
+2026-12-13,IE 311,IE,Fall 2026,Midterm 2,0,Sunday
