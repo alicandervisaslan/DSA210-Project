@@ -221,3 +221,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ===== Privacy rules (raw bank data must never be committed) =====
+raw_data/
+*.xls
+*.xlsx
+*HesapOzeti*
+.ipynb_checkpoints/
+.DS_Store
