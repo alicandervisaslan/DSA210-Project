@@ -1,0 +1,958 @@
+date,hour,is_late_night,category,is_food_or_coffee,amount_tl
+2026-02-16,17,0,Other,0,305.0
+2026-02-16,18,0,Transport & Shuttle,0,601.0
+2026-02-16,18,0,Transport & Shuttle,0,32.0
+2026-02-16,19,0,Dining & Cafes,1,800.0
+2026-02-17,9,0,Campus Food & Coffee,1,500.0
+2026-02-17,16,0,Campus Food & Coffee,1,310.0
+2026-02-17,17,0,Campus Food & Coffee,1,40.0
+2026-02-17,18,0,Campus Food & Coffee,1,28.0
+2026-02-19,8,0,Groceries & Market,0,13.5
+2026-02-19,10,0,Campus Food & Coffee,1,220.0
+2026-02-19,14,0,Campus Food & Coffee,1,140.0
+2026-02-19,18,0,Other,0,75.0
+2026-02-19,18,0,Dining & Cafes,1,640.0
+2026-02-20,8,0,Other,0,800.0
+2026-02-20,12,0,Campus Food & Coffee,1,248.0
+2026-02-20,21,0,Food Delivery,1,235.0
+2026-02-20,22,1,Food Delivery,1,468.99
+2026-02-21,16,0,Groceries & Market,0,239.95
+2026-02-21,16,0,Other,0,95.0
+2026-02-21,16,0,Groceries & Market,0,609.9
+2026-02-21,22,1,Food Delivery,1,431.0
+2026-02-22,13,0,Other,0,30.0
+2026-02-22,16,0,Other,0,180.0
+2026-02-22,16,0,Other,0,440.0
+2026-02-22,16,0,Other,0,325.0
+2026-02-23,14,0,Other,0,600.0
+2026-02-23,14,0,Dining & Cafes,1,365.0
+2026-02-23,19,0,Campus Food & Coffee,1,340.0
+2026-02-24,10,0,Campus Food & Coffee,1,360.0
+2026-02-24,11,0,Groceries & Market,0,30.0
+2026-02-24,18,0,Campus Food & Coffee,1,390.0
+2026-02-24,18,0,Groceries & Market,0,26.65
+2026-02-25,9,0,Transport & Shuttle,0,310.8
+2026-02-25,10,0,Groceries & Market,0,51.25
+2026-02-25,12,0,Campus Food & Coffee,1,120.0
+2026-02-25,13,0,Campus Food & Coffee,1,160.0
+2026-02-25,14,0,Campus Food & Coffee,1,170.0
+2026-02-25,18,0,Campus Food & Coffee,1,340.0
+2026-02-25,19,0,Transport & Shuttle,0,300.0
+2026-02-26,8,0,Groceries & Market,0,51.25
+2026-02-26,12,0,Campus Food & Coffee,1,352.0
+2026-02-26,15,0,Groceries & Market,0,18.5
+2026-02-26,16,0,Campus Food & Coffee,1,350.0
+2026-02-26,16,0,Groceries & Market,0,220.0
+2026-02-26,20,0,Groceries & Market,0,4.75
+2026-02-27,1,1,Other,0,145.9
+2026-02-27,9,0,Transport & Shuttle,0,70.0
+2026-02-27,11,0,Campus Food & Coffee,1,348.0
+2026-02-27,16,0,Other,0,40.0
+2026-02-27,18,0,Campus Food & Coffee,1,20.0
+2026-02-27,18,0,Campus Food & Coffee,1,4.0
+2026-02-27,18,0,Campus Food & Coffee,1,55.0
+2026-02-27,18,0,Campus Food & Coffee,1,55.0
+2026-02-27,18,0,Groceries & Market,0,178.9
+2026-02-27,21,0,Transport & Shuttle,0,150.0
+2026-02-28,11,0,Dining & Cafes,1,30.0
+2026-02-28,14,0,Other,0,2060.0
+2026-02-28,17,0,Groceries & Market,0,129.9
+2026-03-01,15,0,Dining & Cafes,1,444.0
+2026-03-01,18,0,Other,0,656.5
+2026-03-01,18,0,Dining & Cafes,1,1094.0
+2026-03-01,23,1,Other,0,539.0
+2026-03-02,14,0,Groceries & Market,0,23.25
+2026-03-02,14,0,Transport & Shuttle,0,70.0
+2026-03-02,17,0,Campus Food & Coffee,1,330.0
+2026-03-02,18,0,Campus Food & Coffee,1,170.0
+2026-03-03,10,0,Transport & Shuttle,0,400.0
+2026-03-03,20,0,Campus Food & Coffee,1,340.0
+2026-03-04,0,1,Other,0,406.99
+2026-03-04,0,1,Other,0,328.5
+2026-03-04,10,0,Groceries & Market,0,13.5
+2026-03-04,13,0,Campus Food & Coffee,1,225.0
+2026-03-04,13,0,Campus Food & Coffee,1,395.0
+2026-03-04,14,0,Groceries & Market,0,55.5
+2026-03-04,15,0,Campus Food & Coffee,1,170.0
+2026-03-04,17,0,Groceries & Market,0,37.5
+2026-03-04,21,0,Campus Food & Coffee,1,20.0
+2026-03-04,21,0,Campus Food & Coffee,1,20.0
+2026-03-04,21,0,Dining & Cafes,1,50.0
+2026-03-04,21,0,Dining & Cafes,1,768.0
+2026-03-05,14,0,Campus Food & Coffee,1,140.0
+2026-03-06,13,0,Dining & Cafes,1,480.0
+2026-03-06,13,0,Dining & Cafes,1,450.0
+2026-03-06,14,0,Other,0,700.0
+2026-03-06,19,0,Campus Food & Coffee,1,196.0
+2026-03-06,19,0,Groceries & Market,0,24.9
+2026-03-06,22,1,Other,0,52.99
+2026-03-06,22,1,Other,0,350.0
+2026-03-06,22,1,Dining & Cafes,1,140.0
+2026-03-06,23,1,Other,0,120.0
+2026-03-07,13,0,Other,0,649.0
+2026-03-07,17,0,Other,0,910.0
+2026-03-07,22,1,Other,0,205.0
+2026-03-08,22,1,Other,0,900.0
+2026-03-09,0,1,Dining & Cafes,1,250.0
+2026-03-09,2,1,Other,0,15.0
+2026-03-09,2,1,Other,0,600.0
+2026-03-09,13,0,Campus Food & Coffee,1,500.0
+2026-03-09,17,0,Campus Food & Coffee,1,70.0
+2026-03-09,20,0,Dining & Cafes,1,360.0
+2026-03-10,10,0,Campus Food & Coffee,1,188.0
+2026-03-10,18,0,Campus Food & Coffee,1,410.0
+2026-03-11,9,0,Transport & Shuttle,0,200.0
+2026-03-11,10,0,Campus Food & Coffee,1,228.0
+2026-03-11,10,0,Groceries & Market,0,34.65
+2026-03-11,20,0,Campus Food & Coffee,1,310.0
+2026-03-12,12,0,Campus Food & Coffee,1,144.0
+2026-03-12,12,0,Campus Food & Coffee,1,292.0
+2026-03-12,16,0,Groceries & Market,0,77.45
+2026-03-12,18,0,Campus Food & Coffee,1,35.0
+2026-03-13,2,1,Other,0,69.9
+2026-03-13,17,0,Campus Food & Coffee,1,340.0
+2026-03-13,18,0,Groceries & Market,0,57.5
+2026-03-14,16,0,Other,0,1824.32
+2026-03-14,20,0,Food Delivery,1,420.0
+2026-03-15,15,0,Dining & Cafes,1,230.0
+2026-03-15,19,0,Other,0,739.0
+2026-03-15,20,0,Other,0,1620.0
+2026-03-16,14,0,Transport & Shuttle,0,300.0
+2026-03-16,17,0,Campus Food & Coffee,1,200.0
+2026-03-16,19,0,Groceries & Market,0,68.5
+2026-03-16,21,0,Transport & Shuttle,0,52.0
+2026-03-16,21,0,Dining & Cafes,1,120.0
+2026-03-16,21,0,Other,0,560.0
+2026-03-16,22,1,Transport & Shuttle,0,32.0
+2026-03-17,11,0,Campus Food & Coffee,1,290.0
+2026-03-17,11,0,Campus Food & Coffee,1,245.0
+2026-03-17,11,0,Transport & Shuttle,0,90.0
+2026-03-17,12,0,Campus Food & Coffee,1,144.0
+2026-03-17,18,0,Campus Food & Coffee,1,200.0
+2026-03-17,19,0,Transport & Shuttle,0,150.0
+2026-03-18,12,0,Transport & Shuttle,0,150.0
+2026-03-18,13,0,Campus Food & Coffee,1,220.0
+2026-03-18,17,0,Campus Food & Coffee,1,250.0
+2026-03-18,19,0,Campus Food & Coffee,1,75.0
+2026-03-18,19,0,Campus Food & Coffee,1,290.0
+2026-03-20,14,0,Other,0,705.97
+2026-03-20,15,0,Other,0,1108.97
+2026-03-21,15,0,Other,0,325.0
+2026-03-21,17,0,Dining & Cafes,1,190.0
+2026-03-22,19,0,Other,0,75.0
+2026-03-22,20,0,Other,0,350.0
+2026-03-24,9,0,Transport & Shuttle,0,32.0
+2026-03-24,9,0,Transport & Shuttle,0,300.0
+2026-03-24,9,0,Other,0,60.0
+2026-03-24,14,0,Campus Food & Coffee,1,1000.0
+2026-03-24,19,0,Transport & Shuttle,0,90.0
+2026-03-25,9,0,Transport & Shuttle,0,500.0
+2026-03-25,9,0,Transport & Shuttle,0,105.0
+2026-03-25,10,0,Other,0,348.0
+2026-03-25,13,0,Campus Food & Coffee,1,300.0
+2026-03-25,18,0,Dining & Cafes,1,50.0
+2026-03-25,23,1,Food Delivery,1,279.9
+2026-03-26,10,0,Campus Food & Coffee,1,356.0
+2026-03-26,17,0,Campus Food & Coffee,1,375.0
+2026-03-26,18,0,Groceries & Market,0,96.0
+2026-03-26,18,0,Campus Food & Coffee,1,140.0
+2026-03-26,19,0,Other,0,2508.0
+2026-03-26,22,1,Transport & Shuttle,0,250.0
+2026-03-26,23,1,Transport & Shuttle,0,32.0
+2026-03-27,1,1,Other,0,1299.0
+2026-03-27,10,0,Transport & Shuttle,0,32.0
+2026-03-27,13,0,Campus Food & Coffee,1,365.0
+2026-03-27,17,0,Transport & Shuttle,0,60.0
+2026-03-27,19,0,Other,0,970.0
+2026-03-27,21,0,Transport & Shuttle,0,32.0
+2026-03-29,17,0,Campus Food & Coffee,1,340.0
+2026-03-30,11,0,Transport & Shuttle,0,52.0
+2026-03-30,18,0,Groceries & Market,0,232.4
+2026-03-30,18,0,Campus Food & Coffee,1,190.0
+2026-03-30,22,1,Transport & Shuttle,0,500.0
+2026-03-30,23,1,Transport & Shuttle,0,32.0
+2026-03-31,0,1,Food Delivery,1,350.0
+2026-03-31,9,0,Transport & Shuttle,0,601.0
+2026-03-31,11,0,Campus Food & Coffee,1,532.0
+2026-03-31,15,0,Campus Food & Coffee,1,22.0
+2026-04-01,0,1,Food Delivery,1,316.0
+2026-04-01,10,0,Campus Food & Coffee,1,284.0
+2026-04-01,10,0,Transport & Shuttle,0,100.0
+2026-04-01,18,0,Campus Food & Coffee,1,390.0
+2026-04-01,23,1,Food Delivery,1,454.8
+2026-04-02,14,0,Campus Food & Coffee,1,390.0
+2026-04-02,15,0,Campus Food & Coffee,1,188.0
+2026-04-02,21,0,Campus Food & Coffee,1,350.0
+2026-04-02,21,0,Campus Food & Coffee,1,320.0
+2026-04-03,1,1,Campus Food & Coffee,1,25.0
+2026-04-03,22,1,Other,0,1100.22
+2026-04-03,23,1,Campus Food & Coffee,1,80.0
+2026-04-04,12,0,Campus Food & Coffee,1,265.0
+2026-04-04,17,0,Food Delivery,1,345.0
+2026-04-04,19,0,Food Delivery,1,275.0
+2026-04-04,19,0,Food Delivery,1,464.0
+2026-04-05,8,0,Other,0,1357.28
+2026-04-05,11,0,Campus Food & Coffee,1,228.0
+2026-04-05,17,0,Campus Food & Coffee,1,100.0
+2026-04-05,21,0,Campus Food & Coffee,1,380.0
+2026-04-06,17,0,Food Delivery,1,290.0
+2026-04-06,20,0,Food Delivery,1,389.99
+2026-04-06,22,1,Other,0,52.99
+2026-04-07,10,0,Transport & Shuttle,0,250.0
+2026-04-07,12,0,Campus Food & Coffee,1,30.0
+2026-04-07,14,0,Campus Food & Coffee,1,121.0
+2026-04-07,17,0,Campus Food & Coffee,1,140.0
+2026-04-07,20,0,Transport & Shuttle,0,70.0
+2026-04-07,22,1,Food Delivery,1,270.0
+2026-04-08,9,0,Transport & Shuttle,0,250.0
+2026-04-08,13,0,Campus Food & Coffee,1,325.0
+2026-04-08,14,0,Campus Food & Coffee,1,152.0
+2026-04-08,18,0,Campus Food & Coffee,1,330.0
+2026-04-08,20,0,Dining & Cafes,1,120.0
+2026-04-08,23,1,Other,0,90.0
+2026-04-09,9,0,Transport & Shuttle,0,250.0
+2026-04-09,10,0,Campus Food & Coffee,1,30.0
+2026-04-09,10,0,Campus Food & Coffee,1,228.0
+2026-04-09,14,0,Groceries & Market,0,109.45
+2026-04-09,19,0,Transport & Shuttle,0,200.0
+2026-04-09,21,0,Food Delivery,1,334.99
+2026-04-09,23,1,Other,0,635.0
+2026-04-10,9,0,Transport & Shuttle,0,250.0
+2026-04-10,9,0,Dining & Cafes,1,140.0
+2026-04-10,13,0,Groceries & Market,0,59.85
+2026-04-10,13,0,Groceries & Market,0,29.95
+2026-04-10,17,0,Campus Food & Coffee,1,265.0
+2026-04-10,19,0,Campus Food & Coffee,1,120.0
+2026-04-10,20,0,Transport & Shuttle,0,50.0
+2026-04-11,16,0,Food Delivery,1,399.99
+2026-04-11,21,0,Food Delivery,1,403.26
+2026-04-12,13,0,Transport & Shuttle,0,200.0
+2026-04-12,14,0,Campus Food & Coffee,1,112.0
+2026-04-12,16,0,Campus Food & Coffee,1,30.0
+2026-04-12,16,0,Campus Food & Coffee,1,14.0
+2026-04-12,18,0,Campus Food & Coffee,1,340.0
+2026-04-12,19,0,Dining & Cafes,1,55.0
+2026-04-12,20,0,Transport & Shuttle,0,32.0
+2026-04-12,22,1,Food Delivery,1,375.0
+2026-04-13,2,1,Other,0,69.9
+2026-04-13,12,0,Other,0,650.0
+2026-04-13,15,0,Other,0,322.38
+2026-04-13,18,0,Campus Food & Coffee,1,295.0
+2026-04-13,23,1,Other,0,189.9
+2026-04-14,12,0,Transport & Shuttle,0,90.0
+2026-04-14,12,0,Other,0,152.59
+2026-04-14,15,0,Campus Food & Coffee,1,290.0
+2026-04-14,18,0,Campus Food & Coffee,1,30.0
+2026-04-14,21,0,Groceries & Market,0,29.9
+2026-04-14,21,0,Campus Food & Coffee,1,330.0
+2026-04-15,10,0,Campus Food & Coffee,1,396.0
+2026-04-15,18,0,Groceries & Market,0,37.5
+2026-04-15,18,0,Campus Food & Coffee,1,265.0
+2026-04-15,20,0,Transport & Shuttle,0,150.0
+2026-04-15,23,1,Food Delivery,1,299.99
+2026-04-16,15,0,Campus Food & Coffee,1,350.0
+2026-04-16,16,0,Groceries & Market,0,79.9
+2026-04-16,17,0,Campus Food & Coffee,1,30.0
+2026-04-16,21,0,Campus Food & Coffee,1,350.0
+2026-04-16,22,1,Transport & Shuttle,0,90.0
+2026-04-17,12,0,Groceries & Market,0,114.5
+2026-04-17,13,0,Dining & Cafes,1,305.0
+2026-04-17,14,0,Campus Food & Coffee,1,30.0
+2026-04-17,17,0,Groceries & Market,0,152.5
+2026-04-17,17,0,Campus Food & Coffee,1,500.0
+2026-04-17,19,0,Transport & Shuttle,0,200.0
+2026-04-18,18,0,Food Delivery,1,404.8
+2026-04-19,16,0,Other,0,675.0
+2026-04-19,19,0,Dining & Cafes,1,60.0
+2026-04-19,19,0,Other,0,400.0
+2026-04-20,11,0,Food Delivery,1,220.0
+2026-04-20,19,0,Food Delivery,1,490.0
+2026-04-20,23,1,Food Delivery,1,305.0
+2026-04-21,9,0,Food Delivery,1,252.4
+2026-04-21,15,0,Groceries & Market,0,155.0
+2026-04-21,17,0,Campus Food & Coffee,1,300.0
+2026-04-22,10,0,Campus Food & Coffee,1,148.0
+2026-04-22,10,0,Transport & Shuttle,0,250.0
+2026-04-22,16,0,Dining & Cafes,1,170.0
+2026-04-22,16,0,Other,0,650.0
+2026-04-22,17,0,Groceries & Market,0,250.55
+2026-04-22,19,0,Other,0,75.0
+2026-04-23,13,0,Food Delivery,1,290.0
+2026-04-25,11,0,Food Delivery,1,355.0
+2026-04-25,16,0,Campus Food & Coffee,1,15.0
+2026-04-25,17,0,Other,0,350.0
+2026-04-25,18,0,Groceries & Market,0,5.75
+2026-04-25,18,0,Campus Food & Coffee,1,230.0
+2026-04-25,21,0,Transport & Shuttle,0,500.0
+2026-04-26,21,0,Dining & Cafes,1,630.0
+2026-04-26,23,1,Other,0,820.0
+2026-04-27,11,0,Other,0,70.0
+2026-04-27,13,0,Campus Food & Coffee,1,310.0
+2026-04-27,17,0,Groceries & Market,0,42.0
+2026-04-27,19,0,Campus Food & Coffee,1,170.0
+2026-04-28,10,0,Transport & Shuttle,0,200.0
+2026-04-28,13,0,Dining & Cafes,1,395.0
+2026-04-28,14,0,Campus Food & Coffee,1,14.0
+2026-04-28,14,0,Campus Food & Coffee,1,130.0
+2026-04-28,17,0,Transport & Shuttle,0,150.0
+2026-04-28,20,0,Food Delivery,1,257.0
+2026-04-29,10,0,Groceries & Market,0,34.5
+2026-04-29,10,0,Campus Food & Coffee,1,200.0
+2026-04-29,12,0,Campus Food & Coffee,1,332.0
+2026-04-29,15,0,Campus Food & Coffee,1,170.0
+2026-04-29,17,0,Dining & Cafes,1,600.0
+2026-04-30,12,0,Transport & Shuttle,0,50.0
+2026-04-30,17,0,Campus Food & Coffee,1,265.0
+2026-04-30,18,0,Campus Food & Coffee,1,112.0
+2026-04-30,19,0,Transport & Shuttle,0,60.0
+2026-04-30,20,0,Other,0,300.0
+2026-04-30,20,0,Other,0,693.0
+2026-04-30,21,0,Campus Food & Coffee,1,159.0
+2026-05-01,0,1,Food Delivery,1,300.0
+2026-05-01,12,0,Food Delivery,1,470.0
+2026-05-01,15,0,Other,0,101.25
+2026-05-01,17,0,Groceries & Market,0,515.16
+2026-05-01,18,0,Groceries & Market,0,44.9
+2026-05-01,21,0,Food Delivery,1,267.96
+2026-05-02,11,0,Dining & Cafes,1,275.0
+2026-05-02,12,0,Other,0,418.0
+2026-05-02,12,0,Other,0,550.0
+2026-05-02,18,0,Campus Food & Coffee,1,290.0
+2026-05-03,10,0,Campus Food & Coffee,1,180.0
+2026-05-03,15,0,Campus Food & Coffee,1,310.0
+2026-05-03,16,0,Other,0,1000.0
+2026-05-03,20,0,Food Delivery,1,315.0
+2026-05-04,16,0,Campus Food & Coffee,1,300.0
+2026-05-04,17,0,Campus Food & Coffee,1,128.0
+2026-05-04,22,1,Food Delivery,1,366.95
+2026-05-05,13,0,Other,0,230.0
+2026-05-05,17,0,Food Delivery,1,482.0
+2026-05-05,19,0,Food Delivery,1,307.0
+2026-05-06,12,0,Campus Food & Coffee,1,350.0
+2026-05-06,13,0,Campus Food & Coffee,1,160.0
+2026-05-06,18,0,Dining & Cafes,1,310.0
+2026-05-06,19,0,Campus Food & Coffee,1,180.0
+2026-05-06,22,1,Other,0,52.99
+2026-05-07,10,0,Transport & Shuttle,0,105.0
+2026-05-07,11,0,Transport & Shuttle,0,150.0
+2026-05-07,14,0,Other,0,340.0
+2026-05-07,18,0,Dining & Cafes,1,500.0
+2026-05-08,9,0,Transport & Shuttle,0,250.0
+2026-05-08,14,0,Campus Food & Coffee,1,105.0
+2026-05-08,17,0,Groceries & Market,0,229.95
+2026-05-09,8,0,Campus Food & Coffee,1,28.0
+2026-05-09,8,0,Campus Food & Coffee,1,100.0
+2026-05-09,9,0,Campus Food & Coffee,1,30.0
+2026-05-09,11,0,Campus Food & Coffee,1,356.0
+2026-05-09,15,0,Groceries & Market,0,185.9
+2026-05-09,18,0,Campus Food & Coffee,1,310.0
+2026-05-09,19,0,Groceries & Market,0,31.0
+2026-05-09,22,1,Transport & Shuttle,0,80.0
+2026-05-09,23,1,Transport & Shuttle,0,32.0
+2026-05-10,0,1,Other,0,110.0
+2026-05-10,11,0,Campus Food & Coffee,1,254.0
+2026-05-10,15,0,Dining & Cafes,1,355.0
+2026-05-10,16,0,Other,0,460.0
+2026-05-10,22,1,Food Delivery,1,345.0
+2026-05-11,10,0,Campus Food & Coffee,1,300.0
+2026-05-11,10,0,Transport & Shuttle,0,200.0
+2026-05-11,11,0,Groceries & Market,0,140.9
+2026-05-11,16,0,Campus Food & Coffee,1,340.0
+2026-05-11,17,0,Campus Food & Coffee,1,119.0
+2026-05-11,22,1,Campus Food & Coffee,1,130.0
+2026-05-12,8,0,Transport & Shuttle,0,105.0
+2026-05-12,8,0,Transport & Shuttle,0,32.0
+2026-05-12,10,0,Transport & Shuttle,0,300.0
+2026-05-12,13,0,Campus Food & Coffee,1,100.0
+2026-05-12,14,0,Campus Food & Coffee,1,14.0
+2026-05-12,14,0,Campus Food & Coffee,1,14.0
+2026-05-12,14,0,Groceries & Market,0,29.0
+2026-05-12,18,0,Other,0,250.0
+2026-05-12,18,0,Other,0,990.0
+2026-05-13,1,1,Other,0,69.9
+2026-05-13,13,0,Campus Food & Coffee,1,330.0
+2026-05-13,14,0,Campus Food & Coffee,1,328.0
+2026-05-13,19,0,Dining & Cafes,1,315.0
+2026-05-13,23,1,Transport & Shuttle,0,32.0
+2026-05-14,15,0,Transport & Shuttle,0,32.0
+2026-05-14,16,0,Campus Food & Coffee,1,340.0
+2026-05-14,16,0,Transport & Shuttle,0,200.0
+2026-05-14,17,0,Campus Food & Coffee,1,290.0
+2026-05-14,19,0,Campus Food & Coffee,1,128.0
+2026-05-14,22,1,Transport & Shuttle,0,90.0
+2026-05-14,23,1,Transport & Shuttle,0,32.0
+2026-05-15,9,0,Transport & Shuttle,0,32.0
+2026-05-15,10,0,Campus Food & Coffee,1,128.0
+2026-05-15,10,0,Campus Food & Coffee,1,300.0
+2026-05-15,10,0,Groceries & Market,0,34.75
+2026-05-15,10,0,Transport & Shuttle,0,250.0
+2026-05-15,15,0,Campus Food & Coffee,1,500.0
+2026-05-15,18,0,Campus Food & Coffee,1,320.0
+2026-05-15,20,0,Other,0,695.0
+2026-05-15,21,0,Dining & Cafes,1,200.0
+2026-05-15,23,1,Campus Food & Coffee,1,30.0
+2026-05-15,23,1,Campus Food & Coffee,1,30.0
+2026-05-16,9,0,Campus Food & Coffee,1,372.0
+2026-05-16,13,0,Campus Food & Coffee,1,95.0
+2026-05-16,14,0,Other,0,235.0
+2026-05-16,15,0,Campus Food & Coffee,1,217.0
+2026-05-16,20,0,Dining & Cafes,1,450.0
+2026-05-16,21,0,Dining & Cafes,1,370.0
+2026-05-17,10,0,Campus Food & Coffee,1,356.0
+2026-05-17,15,0,Groceries & Market,0,250.0
+2026-05-17,17,0,Food Delivery,1,414.99
+2026-05-17,17,0,Transport & Shuttle,0,32.0
+2026-05-17,21,0,Food Delivery,1,259.99
+2026-05-18,12,0,Food Delivery,1,305.0
+2026-05-19,19,0,Other,0,720.0
+2026-05-19,22,1,Other,0,40.0
+2026-05-20,0,1,Food Delivery,1,310.0
+2026-05-20,1,1,Food Delivery,1,200.0
+2026-05-20,1,1,Food Delivery,1,335.0
+2026-05-20,1,1,Food Delivery,1,335.0
+2026-05-20,1,1,Transport & Shuttle,0,32.0
+2026-05-20,11,0,Transport & Shuttle,0,32.0
+2026-05-20,12,0,Dining & Cafes,1,1312.0
+2026-05-20,19,0,Transport & Shuttle,0,32.0
+2026-05-20,20,0,Dining & Cafes,1,180.0
+2026-05-20,20,0,Dining & Cafes,1,800.0
+2026-05-21,15,0,Transport & Shuttle,0,200.0
+2026-05-21,15,0,Transport & Shuttle,0,32.0
+2026-05-21,16,0,Campus Food & Coffee,1,340.0
+2026-05-21,17,0,Campus Food & Coffee,1,333.0
+2026-05-22,0,1,Food Delivery,1,319.99
+2026-05-22,0,1,Transport & Shuttle,0,32.0
+2026-05-22,12,0,Transport & Shuttle,0,32.0
+2026-05-22,14,0,Food Delivery,1,355.0
+2026-05-22,18,0,Food Delivery,1,322.99
+2026-05-22,22,1,Food Delivery,1,625.0
+2026-05-23,14,0,Groceries & Market,0,317.74
+2026-05-23,15,0,Dining & Cafes,1,671.83
+2026-05-23,19,0,Other,0,75.0
+2026-05-24,13,0,Groceries & Market,0,183.5
+2026-05-24,14,0,Food Delivery,1,300.0
+2026-05-24,21,0,Food Delivery,1,250.0
+2026-05-24,21,0,Other,0,379.95
+2026-05-25,12,0,Food Delivery,1,434.99
+2026-05-25,16,0,Food Delivery,1,326.45
+2026-05-25,19,0,Food Delivery,1,450.0
+2026-05-25,21,0,Food Delivery,1,279.99
+2026-05-26,8,0,Transport & Shuttle,0,105.0
+2026-05-26,9,0,Dining & Cafes,1,220.0
+2026-05-26,14,0,Groceries & Market,0,229.23
+2026-05-26,22,1,Other,0,413.7
+2026-05-27,11,0,Other,0,125.0
+2026-05-27,11,0,Other,0,620.0
+2026-05-27,16,0,Food Delivery,1,385.99
+2026-05-28,14,0,Groceries & Market,0,165.0
+2026-05-28,16,0,Food Delivery,1,560.0
+2026-05-28,20,0,Other,0,432.0
+2026-05-28,21,0,Groceries & Market,0,98.0
+2026-05-29,11,0,Campus Food & Coffee,1,180.0
+2026-05-29,17,0,Food Delivery,1,693.0
+2026-05-29,21,0,Other,0,264.1
+2026-05-29,21,0,Other,0,320.0
+2026-05-29,23,1,Food Delivery,1,399.47
+2026-05-30,13,0,Groceries & Market,0,237.92
+2026-05-30,13,0,Other,0,384.0
+2026-05-31,10,0,Other,0,336.0
+2026-05-31,17,0,Campus Food & Coffee,1,28.0
+2026-05-31,22,1,Campus Food & Coffee,1,340.0
+2026-06-01,9,0,Transport & Shuttle,0,300.0
+2026-06-01,10,0,Campus Food & Coffee,1,396.0
+2026-06-01,13,0,Groceries & Market,0,162.5
+2026-06-01,19,0,Campus Food & Coffee,1,340.0
+2026-06-01,21,0,Campus Food & Coffee,1,28.0
+2026-06-01,21,0,Campus Food & Coffee,1,101.5
+2026-06-01,23,1,Other,0,2790.89
+2026-06-02,6,0,Transport & Shuttle,0,32.0
+2026-06-02,7,0,Transport & Shuttle,0,350.0
+2026-06-02,8,0,Campus Food & Coffee,1,332.0
+2026-06-02,13,0,Campus Food & Coffee,1,330.0
+2026-06-02,16,0,Groceries & Market,0,140.0
+2026-06-02,23,1,Transport & Shuttle,0,105.0
+2026-06-03,9,0,Dining & Cafes,1,40.0
+2026-06-03,9,0,Other,0,90.0
+2026-06-03,10,0,Campus Food & Coffee,1,132.0
+2026-06-03,10,0,Transport & Shuttle,0,200.0
+2026-06-03,14,0,Campus Food & Coffee,1,30.0
+2026-06-03,14,0,Campus Food & Coffee,1,310.0
+2026-06-03,19,0,Transport & Shuttle,0,250.0
+2026-06-04,12,0,Food Delivery,1,160.0
+2026-06-04,19,0,Food Delivery,1,384.99
+2026-06-04,23,1,Other,0,140.0
+2026-06-05,10,0,Food Delivery,1,255.0
+2026-06-05,15,0,Dining & Cafes,1,20.0
+2026-06-05,15,0,Transport & Shuttle,0,300.0
+2026-06-05,16,0,Campus Food & Coffee,1,290.0
+2026-06-05,22,1,Transport & Shuttle,0,52.0
+2026-06-06,13,0,Other,0,30.0
+2026-06-06,14,0,Other,0,210.0
+2026-06-06,16,0,Other,0,168.0
+2026-06-06,17,0,Other,0,200.0
+2026-06-06,19,0,Other,0,236.25
+2026-06-06,19,0,Groceries & Market,0,86.5
+2026-06-06,22,1,Other,0,52.99
+2026-06-07,22,1,Food Delivery,1,405.0
+2026-06-08,18,0,Food Delivery,1,382.99
+2026-06-08,20,0,Food Delivery,1,285.0
+2026-06-09,17,0,Food Delivery,1,240.0
+2026-06-09,19,0,Other,0,140.0
+2026-06-10,9,0,Transport & Shuttle,0,32.0
+2026-06-10,10,0,Transport & Shuttle,0,250.0
+2026-06-10,11,0,Campus Food & Coffee,1,278.0
+2026-06-10,16,0,Transport & Shuttle,0,115.0
+2026-06-11,15,0,Food Delivery,1,227.0
+2026-06-11,15,0,Other,0,1350.0
+2026-06-11,19,0,Transport & Shuttle,0,52.0
+2026-06-11,20,0,Transport & Shuttle,0,32.0
+2026-06-11,21,0,Transport & Shuttle,0,32.0
+2026-06-11,22,1,Food Delivery,1,240.0
+2026-06-12,17,0,Food Delivery,1,309.99
+2026-06-13,1,1,Other,0,69.9
+2026-06-13,23,1,Food Delivery,1,279.99
+2026-06-14,16,0,Food Delivery,1,250.0
+2026-06-14,21,0,Transport & Shuttle,0,32.0
+2026-06-15,1,1,Food Delivery,1,255.0
+2026-06-15,14,0,Transport & Shuttle,0,32.0
+2026-06-15,15,0,Other,0,1640.0
+2026-06-15,19,0,Dining & Cafes,1,285.0
+2026-06-16,13,0,Transport & Shuttle,0,52.0
+2026-06-16,15,0,Other,0,610.0
+2026-06-16,15,0,Dining & Cafes,1,215.0
+2026-06-16,16,0,Other,0,490.0
+2026-06-16,20,0,Other,0,100.0
+2026-06-16,20,0,Other,0,100.0
+2026-06-16,20,0,Other,0,100.0
+2026-06-16,20,0,Dining & Cafes,1,80.0
+2026-06-16,21,0,Dining & Cafes,1,250.0
+2026-06-16,22,1,Transport & Shuttle,0,32.0
+2026-06-17,11,0,Transport & Shuttle,0,52.0
+2026-06-17,12,0,Dining & Cafes,1,1550.0
+2026-06-17,13,0,Dining & Cafes,1,350.0
+2026-06-17,15,0,Transport & Shuttle,0,32.0
+2026-06-17,19,0,Food Delivery,1,372.99
+2026-06-18,12,0,Other,0,639.0
+2026-06-18,18,0,Food Delivery,1,305.0
+2026-06-18,23,1,Food Delivery,1,245.0
+2026-06-19,12,0,Food Delivery,1,350.0
+2026-06-19,15,0,Other,0,900.0
+2026-06-19,18,0,Transport & Shuttle,0,32.0
+2026-06-19,22,1,Transport & Shuttle,0,52.0
+2026-06-19,23,1,Other,0,660.0
+2026-06-20,8,0,Transport & Shuttle,0,32.0
+2026-06-20,16,0,Food Delivery,1,400.0
+2026-06-20,23,1,Food Delivery,1,250.0
+2026-06-21,18,0,Dining & Cafes,1,150.0
+2026-06-21,20,0,Food Delivery,1,830.0
+2026-06-22,13,0,Other,0,799.2
+2026-06-22,14,0,Other,0,305.58
+2026-06-23,8,0,Transport & Shuttle,0,52.0
+2026-06-23,19,0,Other,0,75.0
+2026-06-23,20,0,Food Delivery,1,360.0
+2026-06-24,11,0,Dining & Cafes,1,200.0
+2026-06-24,12,0,Other,0,160.0
+2026-06-24,12,0,Transport & Shuttle,0,32.0
+2026-06-24,22,1,Food Delivery,1,295.99
+2026-06-26,10,0,Transport & Shuttle,0,32.0
+2026-06-26,10,0,Dining & Cafes,1,200.0
+2026-06-26,15,0,Other,0,514.9
+2026-06-26,17,0,Transport & Shuttle,0,32.0
+2026-06-26,17,0,Other,0,101.0
+2026-06-26,18,0,Food Delivery,1,585.0
+2026-06-26,21,0,Transport & Shuttle,0,32.0
+2026-06-26,23,1,Transport & Shuttle,0,32.0
+2026-06-27,9,0,Transport & Shuttle,0,52.0
+2026-06-29,20,0,Food Delivery,1,266.0
+2026-06-30,17,0,Dining & Cafes,1,200.0
+2026-06-30,18,0,Other,0,575.0
+2026-06-30,20,0,Other,0,825.0
+2026-06-30,23,1,Food Delivery,1,274.99
+2026-07-01,12,0,Other,0,529.98
+2026-07-01,18,0,Other,0,340.0
+2026-07-01,22,1,Food Delivery,1,240.0
+2026-07-02,20,0,Food Delivery,1,429.99
+2026-07-03,12,0,Food Delivery,1,270.0
+2026-07-03,19,0,Other,0,780.0
+2026-07-03,20,0,Groceries & Market,0,136.0
+2026-07-03,21,0,Transport & Shuttle,0,32.0
+2026-07-03,21,0,Transport & Shuttle,0,32.0
+2026-07-03,23,1,Food Delivery,1,250.0
+2026-07-04,23,1,Transport & Shuttle,0,32.0
+2026-07-05,0,1,Transport & Shuttle,0,32.0
+2026-07-05,13,0,Food Delivery,1,450.0
+2026-07-05,15,0,Groceries & Market,0,267.37
+2026-07-05,20,0,Food Delivery,1,329.99
+2026-07-06,7,0,Transport & Shuttle,0,105.0
+2026-07-06,19,0,Transport & Shuttle,0,32.0
+2026-07-06,22,1,Other,0,52.99
+2026-07-07,8,0,Transport & Shuttle,0,52.0
+2026-07-07,8,0,Transport & Shuttle,0,60.0
+2026-07-07,9,0,Food Delivery,1,334.99
+2026-07-07,19,0,Food Delivery,1,399.99
+2026-07-08,11,0,Transport & Shuttle,0,32.0
+2026-07-08,11,0,Dining & Cafes,1,205.0
+2026-07-08,21,0,Groceries & Market,0,54.73
+2026-07-08,23,1,Food Delivery,1,381.99
+2026-07-09,14,0,Food Delivery,1,350.0
+2026-07-09,17,0,Transport & Shuttle,0,32.0
+2026-07-09,18,0,Dining & Cafes,1,1820.0
+2026-07-10,10,0,Groceries & Market,0,125.85
+2026-07-10,10,0,Transport & Shuttle,0,32.0
+2026-07-10,11,0,Dining & Cafes,1,200.0
+2026-07-10,17,0,Food Delivery,1,350.0
+2026-07-10,19,0,Transport & Shuttle,0,32.0
+2026-07-10,21,0,Other,0,1365.0
+2026-07-10,23,1,Transport & Shuttle,0,32.0
+2026-07-11,9,0,Other,0,340.0
+2026-07-11,9,0,Transport & Shuttle,0,32.0
+2026-07-11,13,0,Groceries & Market,0,275.25
+2026-07-11,14,0,Dining & Cafes,1,275.0
+2026-07-11,14,0,Transport & Shuttle,0,32.0
+2026-07-11,15,0,Other,0,5385.0
+2026-07-11,17,0,Transport & Shuttle,0,32.0
+2026-07-11,18,0,Other,0,118.47
+2026-07-11,19,0,Other,0,540.0
+2026-07-11,20,0,Transport & Shuttle,0,32.0
+2026-07-11,23,1,Food Delivery,1,381.99
+2026-07-12,13,0,Food Delivery,1,350.0
+2026-07-12,16,0,Food Delivery,1,379.99
+2026-07-12,17,0,Transport & Shuttle,0,52.0
+2026-07-12,18,0,Other,0,20.0
+2026-07-12,23,1,Transport & Shuttle,0,32.0
+2026-07-13,1,1,Other,0,69.9
+2026-07-13,10,0,Dining & Cafes,1,200.0
+2026-07-13,10,0,Transport & Shuttle,0,32.0
+2026-07-13,17,0,Other,0,845.0
+2026-07-13,18,0,Groceries & Market,0,359.75
+2026-07-13,22,1,Transport & Shuttle,0,32.0
+2026-07-14,21,0,Food Delivery,1,390.99
+2026-07-15,10,0,Food Delivery,1,300.0
+2026-07-15,17,0,Food Delivery,1,350.0
+2026-07-15,19,0,Groceries & Market,0,88.0
+2026-07-15,20,0,Food Delivery,1,439.99
+2026-07-16,19,0,Other,0,320.0
+2026-07-16,20,0,Food Delivery,1,350.0
+2026-07-16,21,0,Dining & Cafes,1,235.0
+2026-07-17,19,0,Groceries & Market,0,693.75
+2026-07-17,20,0,Food Delivery,1,374.0
+2026-07-18,12,0,Dining & Cafes,1,152.62
+2026-07-18,12,0,Groceries & Market,0,450.25
+2026-07-18,17,0,Transport & Shuttle,0,52.0
+2026-07-18,18,0,Transport & Shuttle,0,32.0
+2026-07-18,19,0,Dining & Cafes,1,375.0
+2026-07-18,19,0,Other,0,240.0
+2026-07-18,20,0,Transport & Shuttle,0,105.0
+2026-07-18,23,1,Food Delivery,1,305.0
+2026-07-19,15,0,Food Delivery,1,270.0
+2026-07-19,16,0,Other,0,280.76
+2026-07-20,19,0,Food Delivery,1,500.0
+2026-07-20,21,0,Dining & Cafes,1,200.0
+2026-07-20,21,0,Groceries & Market,0,139.9
+2026-07-21,16,0,Other,0,2209.15
+2026-07-21,21,0,Food Delivery,1,332.45
+2026-07-22,9,0,Food Delivery,1,260.0
+2026-07-22,20,0,Food Delivery,1,395.0
+2026-07-22,23,1,Dining & Cafes,1,75.0
+2026-07-23,9,0,Food Delivery,1,242.0
+2026-07-23,20,0,Groceries & Market,0,680.83
+2026-07-24,19,0,Other,0,75.0
+2026-07-24,22,1,Food Delivery,1,305.0
+2026-07-24,23,1,Other,0,2848.0
+2026-07-25,10,0,Other,0,110.0
+2026-07-25,10,0,Groceries & Market,0,306.89
+2026-07-25,16,0,Food Delivery,1,500.0
+2026-07-25,20,0,Groceries & Market,0,59.5
+2026-07-25,20,0,Groceries & Market,0,568.32
+2026-07-26,13,0,Groceries & Market,0,59.5
+2026-07-26,13,0,Groceries & Market,0,595.66
+2026-07-26,13,0,Groceries & Market,0,477.94
+2026-07-27,20,0,Groceries & Market,0,465.95
+2026-07-28,7,0,Other,0,149.0
+2026-07-28,14,0,Other,0,185.0
+2026-07-28,20,0,Transport & Shuttle,0,32.0
+2026-07-28,22,1,Other,0,1500.0
+2026-07-28,23,1,Transport & Shuttle,0,32.0
+2026-07-28,23,1,Transport & Shuttle,0,32.0
+2026-07-29,11,0,Groceries & Market,0,623.1
+2026-07-29,15,0,Food Delivery,1,319.99
+2026-07-30,10,0,Other,0,340.0
+2026-07-30,16,0,Other,0,39.9
+2026-07-30,20,0,Food Delivery,1,460.0
+2026-07-30,21,0,Groceries & Market,0,517.76
+2026-07-31,12,0,Food Delivery,1,309.99
+2026-07-31,16,0,Food Delivery,1,350.0
+2026-07-31,21,0,Groceries & Market,0,443.05
+2026-08-01,11,0,Transport & Shuttle,0,32.0
+2026-08-01,13,0,Transport & Shuttle,0,150.0
+2026-08-01,13,0,Groceries & Market,0,88.5
+2026-08-01,15,0,Campus Food & Coffee,1,190.0
+2026-08-01,16,0,Transport & Shuttle,0,32.0
+2026-08-01,18,0,Other,0,480.0
+2026-08-01,23,1,Transport & Shuttle,0,52.0
+2026-08-02,13,0,Other,0,200.0
+2026-08-03,14,0,Food Delivery,1,395.99
+2026-08-04,14,0,Food Delivery,1,500.0
+2026-08-05,13,0,Food Delivery,1,352.0
+2026-08-06,12,0,Transport & Shuttle,0,32.0
+2026-08-06,13,0,Food Delivery,1,500.0
+2026-08-06,22,1,Other,0,79.99
+2026-08-06,23,1,Food Delivery,1,250.0
+2026-08-07,13,0,Food Delivery,1,265.0
+2026-08-07,16,0,Groceries & Market,0,224.61
+2026-08-07,20,0,Food Delivery,1,830.0
+2026-08-08,21,0,Food Delivery,1,343.0
+2026-08-09,17,0,Groceries & Market,0,53.9
+2026-08-09,21,0,Food Delivery,1,456.25
+2026-08-10,14,0,Food Delivery,1,340.0
+2026-08-10,21,0,Food Delivery,1,392.0
+2026-08-11,15,0,Other,0,105.0
+2026-08-11,17,0,Dining & Cafes,1,645.0
+2026-08-11,18,0,Other,0,40.0
+2026-08-11,18,0,Other,0,365.0
+2026-08-12,15,0,Food Delivery,1,525.0
+2026-08-13,2,1,Other,0,69.9
+2026-08-13,13,0,Food Delivery,1,515.0
+2026-08-13,13,0,Other,0,1686.38
+2026-08-13,18,0,Food Delivery,1,475.0
+2026-08-15,20,0,Other,0,220.0
+2026-08-16,11,0,Dining & Cafes,1,296.26
+2026-08-16,17,0,Groceries & Market,0,28.0
+2026-08-16,17,0,Dining & Cafes,1,213.89
+2026-08-17,16,0,Food Delivery,1,610.0
+2026-08-17,22,1,Food Delivery,1,309.9
+2026-08-17,22,1,Food Delivery,1,300.0
+2026-08-18,15,0,Food Delivery,1,390.0
+2026-08-19,13,0,Food Delivery,1,500.0
+2026-08-20,19,0,Groceries & Market,0,233.75
+2026-08-20,19,0,Food Delivery,1,450.0
+2026-08-21,11,0,Dining & Cafes,1,200.0
+2026-08-21,16,0,Food Delivery,1,393.0
+2026-08-22,14,0,Campus Food & Coffee,1,190.0
+2026-08-22,17,0,Food Delivery,1,305.0
+2026-08-22,21,0,Food Delivery,1,460.0
+2026-08-22,22,1,Food Delivery,1,352.6
+2026-08-23,13,0,Groceries & Market,0,122.0
+2026-08-23,14,0,Food Delivery,1,329.0
+2026-08-23,21,0,Food Delivery,1,339.9
+2026-08-24,16,0,Groceries & Market,0,357.9
+2026-08-24,19,0,Other,0,75.0
+2026-08-24,20,0,Food Delivery,1,490.0
+2026-08-25,13,0,Other,0,2970.0
+2026-08-25,17,0,Food Delivery,1,529.0
+2026-08-26,13,0,Food Delivery,1,390.0
+2026-08-26,20,0,Food Delivery,1,490.0
+2026-08-27,15,0,Food Delivery,1,500.0
+2026-08-27,20,0,Groceries & Market,0,561.53
+2026-08-28,14,0,Food Delivery,1,370.0
+2026-08-29,16,0,Other,0,2870.0
+2026-08-29,18,0,Food Delivery,1,370.0
+2026-08-29,21,0,Food Delivery,1,285.0
+2026-08-30,12,0,Food Delivery,1,324.99
+2026-08-30,12,0,Food Delivery,1,340.0
+2026-08-31,13,0,Other,0,170.0
+2026-08-31,13,0,Other,0,320.0
+2026-08-31,15,0,Transport & Shuttle,0,52.0
+2026-08-31,18,0,Food Delivery,1,340.0
+2026-09-01,13,0,Food Delivery,1,384.0
+2026-09-01,22,1,Food Delivery,1,510.0
+2026-09-02,13,0,Food Delivery,1,510.0
+2026-09-02,21,0,Food Delivery,1,394.99
+2026-09-03,14,0,Food Delivery,1,339.49
+2026-09-04,13,0,Food Delivery,1,510.0
+2026-09-05,14,0,Food Delivery,1,370.0
+2026-09-05,22,1,Food Delivery,1,349.99
+2026-09-06,18,0,Dining & Cafes,1,435.0
+2026-09-06,19,0,Other,0,11590.0
+2026-09-06,22,1,Other,0,79.99
+2026-09-06,22,1,Other,0,970.0
+2026-09-07,14,0,Food Delivery,1,364.99
+2026-09-07,19,0,Groceries & Market,0,271.96
+2026-09-08,16,0,Food Delivery,1,489.99
+2026-09-08,23,1,Food Delivery,1,583.0
+2026-09-09,14,0,Food Delivery,1,382.99
+2026-09-09,20,0,Food Delivery,1,500.0
+2026-09-09,22,1,Food Delivery,1,434.9
+2026-09-10,10,0,Transport & Shuttle,0,32.0
+2026-09-10,11,0,Other,0,235.08
+2026-09-12,0,1,Food Delivery,1,239.0
+2026-09-12,15,0,Dining & Cafes,1,40.0
+2026-09-12,15,0,Dining & Cafes,1,1070.0
+2026-09-12,20,0,Food Delivery,1,556.49
+2026-09-12,20,0,Food Delivery,1,781.98
+2026-09-13,2,1,Other,0,69.9
+2026-09-13,11,0,Transport & Shuttle,0,105.0
+2026-09-13,11,0,Other,0,274.0
+2026-09-13,13,0,Dining & Cafes,1,100.0
+2026-09-13,15,0,Other,0,150.0
+2026-09-13,17,0,Other,0,230.0
+2026-09-13,17,0,Other,0,460.0
+2026-09-13,18,0,Food Delivery,1,420.0
+2026-09-13,21,0,Other,0,4830.0
+2026-09-15,7,0,Other,0,1079.98
+2026-09-16,14,0,Food Delivery,1,600.0
+2026-09-17,12,0,Food Delivery,1,489.99
+2026-09-24,16,0,Food Delivery,1,530.0
+2026-09-24,19,0,Other,0,75.0
+2026-09-25,14,0,Food Delivery,1,230.0
+2026-09-29,14,0,Other,0,4698.94
+2026-09-30,14,0,Groceries & Market,0,67.0
+2026-09-30,16,0,Food Delivery,1,584.99
+2026-10-01,17,0,Food Delivery,1,710.0
+2026-10-01,19,0,Campus Food & Coffee,1,32.0
+2026-10-01,21,0,Campus Food & Coffee,1,27.0
+2026-10-02,21,0,Food Delivery,1,220.0
+2026-10-03,15,0,Food Delivery,1,420.0
+2026-10-05,13,0,Food Delivery,1,255.0
+2026-10-05,17,0,Food Delivery,1,680.0
+2026-10-06,21,0,Other,0,40.0
+2026-10-06,22,1,Other,0,79.99
+2026-10-07,18,0,Transport & Shuttle,0,1.0
+2026-10-07,20,0,Food Delivery,1,459.99
+2026-10-08,11,0,Other,0,270.0
+2026-10-08,23,1,Food Delivery,1,390.0
+2026-10-12,16,0,Campus Food & Coffee,1,425.0
+2026-10-12,17,0,Other,0,1290.0
+2026-10-13,2,1,Other,0,69.9
+2026-10-13,14,0,Groceries & Market,0,125.65
+2026-10-13,16,0,Campus Food & Coffee,1,370.0
+2026-10-14,14,0,Other,0,270.0
+2026-10-14,17,0,Food Delivery,1,445.0
+2026-10-16,11,0,Food Delivery,1,664.0
+2026-10-17,21,0,Food Delivery,1,280.0
+2026-10-19,17,0,Food Delivery,1,510.0
+2026-10-20,12,0,Campus Food & Coffee,1,27.0
+2026-10-20,20,0,Food Delivery,1,265.0
+2026-10-21,13,0,Food Delivery,1,435.99
+2026-10-22,11,0,Other,0,270.0
+2026-10-23,12,0,Campus Food & Coffee,1,330.0
+2026-10-23,16,0,Campus Food & Coffee,1,460.0
+2026-10-24,21,0,Dining & Cafes,1,429.0
+2026-10-25,16,0,Dining & Cafes,1,276.0
+2026-10-25,19,0,Other,0,75.0
+2026-10-26,18,0,Campus Food & Coffee,1,95.0
+2026-10-26,18,0,Campus Food & Coffee,1,320.0
+2026-10-28,13,0,Other,0,2340.7
+2026-10-28,15,0,Groceries & Market,0,169.85
+2026-10-28,19,0,Food Delivery,1,403.19
+2026-10-28,21,0,Other,0,98.4
+2026-10-30,15,0,Campus Food & Coffee,1,390.0
+2026-10-30,18,0,Other,0,90.0
+2026-10-30,21,0,Food Delivery,1,323.1
+2026-10-31,11,0,Food Delivery,1,309.0
+2026-10-31,14,0,Groceries & Market,0,347.79
+2026-11-02,13,0,Groceries & Market,0,444.99
+2026-11-02,13,0,Food Delivery,1,620.0
+2026-11-02,18,0,Campus Food & Coffee,1,27.0
+2026-11-02,20,0,Food Delivery,1,469.99
+2026-11-03,10,0,Campus Food & Coffee,1,175.0
+2026-11-03,17,0,Groceries & Market,0,70.31
+2026-11-05,1,1,Food Delivery,1,305.0
+2026-11-05,13,0,Campus Food & Coffee,1,370.0
+2026-11-05,18,0,Campus Food & Coffee,1,390.0
+2026-11-05,21,0,Other,0,2321.6
+2026-11-06,14,0,Other,0,270.0
+2026-11-06,17,0,Food Delivery,1,403.19
+2026-11-06,22,1,Other,0,79.99
+2026-11-06,22,1,Food Delivery,1,325.0
+2026-11-07,10,0,Campus Food & Coffee,1,396.0
+2026-11-07,22,1,Food Delivery,1,310.0
+2026-11-08,16,0,Food Delivery,1,560.0
+2026-11-09,12,0,Campus Food & Coffee,1,400.0
+2026-11-09,16,0,Dining & Cafes,1,1445.0
+2026-11-10,13,0,Campus Food & Coffee,1,335.0
+2026-11-10,21,0,Other,0,996.6
+2026-11-10,23,1,Food Delivery,1,305.0
+2026-11-11,17,0,Groceries & Market,0,269.9
+2026-11-11,18,0,Food Delivery,1,353.19
+2026-11-11,20,0,Food Delivery,1,403.19
+2026-11-12,16,0,Food Delivery,1,409.0
+2026-11-13,2,1,Other,0,69.9
+2026-11-13,9,0,Campus Food & Coffee,1,112.0
+2026-11-13,11,0,Campus Food & Coffee,1,210.0
+2026-11-13,12,0,Other,0,1.0
+2026-11-13,14,0,Other,0,2400.14
+2026-11-13,15,0,Food Delivery,1,444.99
+2026-11-13,18,0,Food Delivery,1,474.99
+2026-11-13,22,1,Dining & Cafes,1,80.0
+2026-11-14,19,0,Groceries & Market,0,1731.27
+2026-11-15,14,0,Other,0,1670.0
+2026-11-17,12,0,Campus Food & Coffee,1,25.0
+2026-11-17,12,0,Campus Food & Coffee,1,210.0
+2026-11-17,16,0,Campus Food & Coffee,1,350.0
+2026-11-18,18,0,Campus Food & Coffee,1,420.0
+2026-11-18,19,0,Campus Food & Coffee,1,145.0
+2026-11-18,22,1,Food Delivery,1,487.5
+2026-11-19,14,0,Food Delivery,1,504.0
+2026-11-19,20,0,Food Delivery,1,410.0
+2026-11-19,23,1,Other,0,3849.0
+2026-11-20,11,0,Campus Food & Coffee,1,25.0
+2026-11-20,11,0,Campus Food & Coffee,1,256.0
+2026-11-20,15,0,Other,0,2300.47
+2026-11-20,18,0,Food Delivery,1,459.0
+2026-11-21,10,0,Groceries & Market,0,528.1
+2026-11-21,19,0,Food Delivery,1,405.0
+2026-11-22,12,0,Other,0,649.99
+2026-11-22,14,0,Groceries & Market,0,557.9
+2026-11-22,15,0,Dining & Cafes,1,280.0
+2026-11-22,18,0,Other,0,4749.9
+2026-11-22,20,0,Food Delivery,1,469.0
+2026-11-24,13,0,Campus Food & Coffee,1,400.0
+2026-11-24,23,1,Food Delivery,1,350.0
+2026-11-25,17,0,Groceries & Market,0,749.25
+2026-11-25,19,0,Other,0,75.0
+2026-11-26,12,0,Campus Food & Coffee,1,137.5
+2026-11-26,15,0,Campus Food & Coffee,1,490.0
+2026-11-26,21,0,Food Delivery,1,427.0
+2026-11-27,10,0,Campus Food & Coffee,1,324.0
+2026-11-27,13,0,Other,0,2913.93
+2026-11-27,17,0,Groceries & Market,0,426.56
+2026-11-28,17,0,Other,0,760.74
+2026-11-28,23,1,Food Delivery,1,355.0
+2026-11-29,12,0,Groceries & Market,0,1672.93
+2026-11-29,22,1,Other,0,35.19
+2026-11-29,23,1,Other,0,120.0
+2026-11-30,12,0,Other,0,50.0
+2026-11-30,12,0,Other,0,210.0
+2026-11-30,17,0,Other,0,238.0
+2026-12-01,13,0,Campus Food & Coffee,1,470.0
+2026-12-01,14,0,Groceries & Market,0,79.7
+2026-12-01,18,0,Food Delivery,1,434.99
+2026-12-02,13,0,Food Delivery,1,600.0
+2026-12-02,17,0,Dining & Cafes,1,495.0
+2026-12-03,12,0,Food Delivery,1,328.0
+2026-12-03,17,0,Campus Food & Coffee,1,400.0
+2026-12-03,19,0,Campus Food & Coffee,1,54.0
+2026-12-03,23,1,Food Delivery,1,335.0
+2026-12-04,13,0,Dining & Cafes,1,1245.0
+2026-12-04,19,0,Food Delivery,1,270.0
+2026-12-05,14,0,Food Delivery,1,430.0
+2026-12-06,18,0,Other,0,350.0
+2026-12-06,19,0,Food Delivery,1,349.99
+2026-12-06,22,1,Other,0,79.99
+2026-12-07,11,0,Groceries & Market,0,379.64
+2026-12-07,17,0,Food Delivery,1,664.0
+2026-12-07,17,0,Food Delivery,1,664.0
+2026-12-08,1,1,Other,0,699.99
+2026-12-08,10,0,Dining & Cafes,1,180.0
+2026-12-08,10,0,Dining & Cafes,1,150.0
+2026-12-08,13,0,Campus Food & Coffee,1,175.0
+2026-12-08,16,0,Campus Food & Coffee,1,390.0
+2026-12-08,22,1,Food Delivery,1,580.0
+2026-12-08,23,1,Other,0,120.0
+2026-12-09,16,0,Campus Food & Coffee,1,425.0
+2026-12-09,17,0,Dining & Cafes,1,145.0
+2026-12-09,18,0,Other,0,528.0
+2026-12-10,15,0,Food Delivery,1,327.0
+2026-12-10,20,0,Food Delivery,1,410.0
+2026-12-11,16,0,Food Delivery,1,395.0
+2026-12-11,19,0,Groceries & Market,0,301.26
+2026-12-12,12,0,Dining & Cafes,1,180.0
+2026-12-12,14,0,Groceries & Market,0,679.7
+2026-12-12,17,0,Food Delivery,1,417.0
+2026-12-13,1,1,Other,0,69.9
+2026-12-13,15,0,Other,0,915.6
+2026-12-13,18,0,Other,0,10.03
+2026-12-13,21,0,Dining & Cafes,1,270.0
+2026-12-14,0,1,Food Delivery,1,469.98
+2026-12-14,16,0,Dining & Cafes,1,1760.0

@@ -1,0 +1,196 @@
+date,semester,day_of_week,is_weekend,num_exams_today,exams_today,has_final_today,is_exam_day,days_to_next_exam,days_since_last_exam,exams_in_next_3d,exams_in_next_7d,next_exam_course,period_label,is_exam_window_7d,is_post_exam_2d
+2026-02-16,Spring 2026,Monday,0,0,,0,0,41.0,,0,0,ENS 208,Normal Semester,0,0
+2026-02-17,Spring 2026,Tuesday,0,0,,0,0,40.0,,0,0,ENS 208,Normal Semester,0,0
+2026-02-18,Spring 2026,Wednesday,0,0,,0,0,39.0,,0,0,ENS 208,Normal Semester,0,0
+2026-02-19,Spring 2026,Thursday,0,0,,0,0,38.0,,0,0,ENS 208,Normal Semester,0,0
+2026-02-20,Spring 2026,Friday,0,0,,0,0,37.0,,0,0,ENS 208,Normal Semester,0,0
+2026-02-21,Spring 2026,Saturday,1,0,,0,0,36.0,,0,0,ENS 208,Normal Semester,0,0
+2026-02-22,Spring 2026,Sunday,1,0,,0,0,35.0,,0,0,ENS 208,Normal Semester,0,0
+2026-02-23,Spring 2026,Monday,0,0,,0,0,34.0,,0,0,ENS 208,Normal Semester,0,0
+2026-02-24,Spring 2026,Tuesday,0,0,,0,0,33.0,,0,0,ENS 208,Normal Semester,0,0
+2026-02-25,Spring 2026,Wednesday,0,0,,0,0,32.0,,0,0,ENS 208,Normal Semester,0,0
+2026-02-26,Spring 2026,Thursday,0,0,,0,0,31.0,,0,0,ENS 208,Normal Semester,0,0
+2026-02-27,Spring 2026,Friday,0,0,,0,0,30.0,,0,0,ENS 208,Normal Semester,0,0
+2026-02-28,Spring 2026,Saturday,1,0,,0,0,29.0,,0,0,ENS 208,Normal Semester,0,0
+2026-03-01,Spring 2026,Sunday,1,0,,0,0,28.0,,0,0,ENS 208,Normal Semester,0,0
+2026-03-02,Spring 2026,Monday,0,0,,0,0,27.0,,0,0,ENS 208,Normal Semester,0,0
+2026-03-03,Spring 2026,Tuesday,0,0,,0,0,26.0,,0,0,ENS 208,Normal Semester,0,0
+2026-03-04,Spring 2026,Wednesday,0,0,,0,0,25.0,,0,0,ENS 208,Normal Semester,0,0
+2026-03-05,Spring 2026,Thursday,0,0,,0,0,24.0,,0,0,ENS 208,Normal Semester,0,0
+2026-03-06,Spring 2026,Friday,0,0,,0,0,23.0,,0,0,ENS 208,Normal Semester,0,0
+2026-03-07,Spring 2026,Saturday,1,0,,0,0,22.0,,0,0,ENS 208,Normal Semester,0,0
+2026-03-08,Spring 2026,Sunday,1,0,,0,0,21.0,,0,0,ENS 208,Normal Semester,0,0
+2026-03-09,Spring 2026,Monday,0,0,,0,0,20.0,,0,0,ENS 208,Normal Semester,0,0
+2026-03-10,Spring 2026,Tuesday,0,0,,0,0,19.0,,0,0,ENS 208,Normal Semester,0,0
+2026-03-11,Spring 2026,Wednesday,0,0,,0,0,18.0,,0,0,ENS 208,Normal Semester,0,0
+2026-03-12,Spring 2026,Thursday,0,0,,0,0,17.0,,0,0,ENS 208,Normal Semester,0,0
+2026-03-13,Spring 2026,Friday,0,0,,0,0,16.0,,0,0,ENS 208,Normal Semester,0,0
+2026-03-14,Spring 2026,Saturday,1,0,,0,0,15.0,,0,0,ENS 208,Normal Semester,0,0
+2026-03-15,Spring 2026,Sunday,1,0,,0,0,14.0,,0,0,ENS 208,Normal Semester,0,0
+2026-03-16,Spring 2026,Monday,0,0,,0,0,13.0,,0,0,ENS 208,Normal Semester,0,0
+2026-03-17,Spring 2026,Tuesday,0,0,,0,0,12.0,,0,0,ENS 208,Normal Semester,0,0
+2026-03-18,Spring 2026,Wednesday,0,0,,0,0,11.0,,0,0,ENS 208,Normal Semester,0,0
+2026-03-19,Spring 2026,Thursday,0,0,,0,0,10.0,,0,0,ENS 208,Normal Semester,0,0
+2026-03-20,Spring 2026,Friday,0,0,,0,0,9.0,,0,0,ENS 208,Normal Semester,0,0
+2026-03-21,Spring 2026,Saturday,1,0,,0,0,8.0,,0,0,ENS 208,Normal Semester,0,0
+2026-03-22,Spring 2026,Sunday,1,0,,0,0,7.0,,0,1,ENS 208,Pre-Exam (4-7d),1,0
+2026-03-23,Spring 2026,Monday,0,0,,0,0,6.0,,0,1,ENS 208,Pre-Exam (4-7d),1,0
+2026-03-24,Spring 2026,Tuesday,0,0,,0,0,5.0,,0,1,ENS 208,Pre-Exam (4-7d),1,0
+2026-03-25,Spring 2026,Wednesday,0,0,,0,0,4.0,,0,1,ENS 208,Pre-Exam (4-7d),1,0
+2026-03-26,Spring 2026,Thursday,0,0,,0,0,3.0,,1,1,ENS 208,Pre-Exam (1-3d),1,0
+2026-03-27,Spring 2026,Friday,0,0,,0,0,2.0,,1,1,ENS 208,Pre-Exam (1-3d),1,0
+2026-03-28,Spring 2026,Saturday,1,0,,0,0,1.0,,1,2,ENS 208,Pre-Exam (1-3d),1,0
+2026-03-29,Spring 2026,Sunday,1,1,ENS 208,0,1,0.0,,0,3,ENS 208,Exam Day,1,0
+2026-03-30,Spring 2026,Monday,0,0,,0,0,5.0,1.0,0,3,IE 303,Pre-Exam (4-7d),1,1
+2026-03-31,Spring 2026,Tuesday,0,0,,0,0,4.0,2.0,0,3,IE 303,Pre-Exam (4-7d),1,1
+2026-04-01,Spring 2026,Wednesday,0,0,,0,0,3.0,3.0,1,4,IE 303,Pre-Exam (1-3d),1,0
+2026-04-02,Spring 2026,Thursday,0,0,,0,0,2.0,4.0,3,4,IE 303,Pre-Exam (1-3d),1,0
+2026-04-03,Spring 2026,Friday,0,0,,0,0,1.0,5.0,3,4,IE 303,Pre-Exam (1-3d),1,0
+2026-04-04,Spring 2026,Saturday,1,1,IE 303,0,1,0.0,6.0,2,3,IE 303,Exam Day,1,0
+2026-04-05,Spring 2026,Sunday,1,2,"MATH 204, MKTG 301",0,1,0.0,1.0,1,2,"MATH 204, MKTG 301",Exam Day,1,1
+2026-04-06,Spring 2026,Monday,0,0,,0,0,2.0,1.0,1,2,DSA 201,Pre-Exam (1-3d),1,1
+2026-04-07,Spring 2026,Tuesday,0,0,,0,0,1.0,2.0,1,2,DSA 201,Pre-Exam (1-3d),1,1
+2026-04-08,Spring 2026,Wednesday,0,1,DSA 201,0,1,0.0,3.0,0,1,DSA 201,Exam Day,1,0
+2026-04-09,Spring 2026,Thursday,0,0,,0,0,3.0,1.0,1,1,MATH 203,Pre-Exam (1-3d),1,1
+2026-04-10,Spring 2026,Friday,0,0,,0,0,2.0,2.0,1,1,MATH 203,Pre-Exam (1-3d),1,1
+2026-04-11,Spring 2026,Saturday,1,0,,0,0,1.0,3.0,1,1,MATH 203,Pre-Exam (1-3d),1,0
+2026-04-12,Spring 2026,Sunday,1,1,MATH 203,0,1,0.0,4.0,0,0,MATH 203,Exam Day,1,0
+2026-04-13,Spring 2026,Monday,0,0,,0,0,20.0,1.0,0,0,ENS 208,Post-Exam (1-2d),0,1
+2026-04-14,Spring 2026,Tuesday,0,0,,0,0,19.0,2.0,0,0,ENS 208,Post-Exam (1-2d),0,1
+2026-04-15,Spring 2026,Wednesday,0,0,,0,0,18.0,3.0,0,0,ENS 208,Normal Semester,0,0
+2026-04-16,Spring 2026,Thursday,0,0,,0,0,17.0,4.0,0,0,ENS 208,Normal Semester,0,0
+2026-04-17,Spring 2026,Friday,0,0,,0,0,16.0,5.0,0,0,ENS 208,Normal Semester,0,0
+2026-04-18,Spring 2026,Saturday,1,0,,0,0,15.0,6.0,0,0,ENS 208,Normal Semester,0,0
+2026-04-19,Spring 2026,Sunday,1,0,,0,0,14.0,7.0,0,0,ENS 208,Normal Semester,0,0
+2026-04-20,Spring 2026,Monday,0,0,,0,0,13.0,8.0,0,0,ENS 208,Normal Semester,0,0
+2026-04-21,Spring 2026,Tuesday,0,0,,0,0,12.0,9.0,0,0,ENS 208,Normal Semester,0,0
+2026-04-22,Spring 2026,Wednesday,0,0,,0,0,11.0,10.0,0,0,ENS 208,Normal Semester,0,0
+2026-04-23,Spring 2026,Thursday,0,0,,0,0,10.0,11.0,0,0,ENS 208,Normal Semester,0,0
+2026-04-24,Spring 2026,Friday,0,0,,0,0,9.0,12.0,0,0,ENS 208,Normal Semester,0,0
+2026-04-25,Spring 2026,Saturday,1,0,,0,0,8.0,13.0,0,0,ENS 208,Normal Semester,0,0
+2026-04-26,Spring 2026,Sunday,1,0,,0,0,7.0,14.0,0,1,ENS 208,Pre-Exam (4-7d),1,0
+2026-04-27,Spring 2026,Monday,0,0,,0,0,6.0,15.0,0,1,ENS 208,Pre-Exam (4-7d),1,0
+2026-04-28,Spring 2026,Tuesday,0,0,,0,0,5.0,16.0,0,1,ENS 208,Pre-Exam (4-7d),1,0
+2026-04-29,Spring 2026,Wednesday,0,0,,0,0,4.0,17.0,0,1,ENS 208,Pre-Exam (4-7d),1,0
+2026-04-30,Spring 2026,Thursday,0,0,,0,0,3.0,18.0,1,1,ENS 208,Pre-Exam (1-3d),1,0
+2026-05-01,Spring 2026,Friday,0,0,,0,0,2.0,19.0,1,1,ENS 208,Pre-Exam (1-3d),1,0
+2026-05-02,Spring 2026,Saturday,1,0,,0,0,1.0,20.0,1,2,ENS 208,Pre-Exam (1-3d),1,0
+2026-05-03,Spring 2026,Sunday,1,1,ENS 208,0,1,0.0,21.0,0,2,ENS 208,Exam Day,1,0
+2026-05-04,Spring 2026,Monday,0,0,,0,0,5.0,1.0,0,2,MATH 203,Pre-Exam (4-7d),1,1
+2026-05-05,Spring 2026,Tuesday,0,0,,0,0,4.0,2.0,0,3,MATH 203,Pre-Exam (4-7d),1,1
+2026-05-06,Spring 2026,Wednesday,0,0,,0,0,3.0,3.0,1,3,MATH 203,Pre-Exam (1-3d),1,0
+2026-05-07,Spring 2026,Thursday,0,0,,0,0,2.0,4.0,2,3,MATH 203,Pre-Exam (1-3d),1,0
+2026-05-08,Spring 2026,Friday,0,0,,0,0,1.0,5.0,2,3,MATH 203,Pre-Exam (1-3d),1,0
+2026-05-09,Spring 2026,Saturday,1,1,MATH 203,0,1,0.0,6.0,2,2,MATH 203,Exam Day,1,0
+2026-05-10,Spring 2026,Sunday,1,1,MATH 204,0,1,0.0,1.0,1,2,MATH 204,Exam Day,1,1
+2026-05-11,Spring 2026,Monday,0,0,,0,0,1.0,1.0,1,2,IE 303,Pre-Exam (1-3d),1,1
+2026-05-12,Spring 2026,Tuesday,0,1,IE 303,0,1,0.0,2.0,0,1,IE 303,Exam Day,1,1
+2026-05-13,Spring 2026,Wednesday,0,0,,0,0,4.0,1.0,0,1,MKTG 301,Pre-Exam (4-7d),1,1
+2026-05-14,Spring 2026,Thursday,0,0,,0,0,3.0,2.0,1,1,MKTG 301,Pre-Exam (1-3d),1,1
+2026-05-15,Spring 2026,Friday,0,0,,0,0,2.0,3.0,1,1,MKTG 301,Pre-Exam (1-3d),1,0
+2026-05-16,Spring 2026,Saturday,1,0,,0,0,1.0,4.0,1,1,MKTG 301,Pre-Exam (1-3d),1,0
+2026-05-17,Spring 2026,Sunday,1,1,MKTG 301,1,1,0.0,5.0,0,0,MKTG 301,Exam Day,1,0
+2026-05-18,Spring 2026,Monday,0,0,,0,0,14.0,1.0,0,0,MATH 204,Post-Exam (1-2d),0,1
+2026-05-19,Spring 2026,Tuesday,0,0,,0,0,13.0,2.0,0,0,MATH 204,Post-Exam (1-2d),0,1
+2026-05-20,Spring 2026,Wednesday,0,0,,0,0,12.0,3.0,0,0,MATH 204,Normal Semester,0,0
+2026-05-21,Spring 2026,Thursday,0,0,,0,0,11.0,4.0,0,0,MATH 204,Normal Semester,0,0
+2026-05-22,Spring 2026,Friday,0,0,,0,0,10.0,5.0,0,0,MATH 204,Normal Semester,0,0
+2026-05-23,Spring 2026,Saturday,1,0,,0,0,9.0,6.0,0,0,MATH 204,Normal Semester,0,0
+2026-05-24,Spring 2026,Sunday,1,0,,0,0,8.0,7.0,0,0,MATH 204,Normal Semester,0,0
+2026-05-25,Spring 2026,Monday,0,0,,0,0,7.0,8.0,0,1,MATH 204,Pre-Exam (4-7d),1,0
+2026-05-26,Spring 2026,Tuesday,0,0,,0,0,6.0,9.0,0,2,MATH 204,Pre-Exam (4-7d),1,0
+2026-05-27,Spring 2026,Wednesday,0,0,,0,0,5.0,10.0,0,3,MATH 204,Pre-Exam (4-7d),1,0
+2026-05-28,Spring 2026,Thursday,0,0,,0,0,4.0,11.0,0,3,MATH 204,Pre-Exam (4-7d),1,0
+2026-05-29,Spring 2026,Friday,0,0,,0,0,3.0,12.0,1,4,MATH 204,Pre-Exam (1-3d),1,0
+2026-05-30,Spring 2026,Saturday,1,0,,0,0,2.0,13.0,2,4,MATH 204,Pre-Exam (1-3d),1,0
+2026-05-31,Spring 2026,Sunday,1,0,,0,0,1.0,14.0,3,4,MATH 204,Pre-Exam (1-3d),1,0
+2026-06-01,Spring 2026,Monday,0,1,MATH 204,1,1,0.0,15.0,2,3,MATH 204,Exam Day,1,0
+2026-06-02,Spring 2026,Tuesday,0,1,IE 303,1,1,0.0,1.0,2,2,IE 303,Exam Day,1,1
+2026-06-03,Spring 2026,Wednesday,0,1,MATH 203,1,1,0.0,1.0,1,2,MATH 203,Exam Day,1,1
+2026-06-04,Spring 2026,Thursday,0,0,,0,0,1.0,1.0,1,2,ENS 208,Pre-Exam (1-3d),1,1
+2026-06-05,Spring 2026,Friday,0,1,ENS 208,1,1,0.0,2.0,0,1,ENS 208,Exam Day,1,1
+2026-06-06,Spring 2026,Saturday,1,0,,0,0,4.0,1.0,0,1,DSA 201,Pre-Exam (4-7d),1,1
+2026-06-07,Spring 2026,Sunday,1,0,,0,0,3.0,2.0,1,1,DSA 201,Pre-Exam (1-3d),1,1
+2026-06-08,Spring 2026,Monday,0,0,,0,0,2.0,3.0,1,1,DSA 201,Pre-Exam (1-3d),1,0
+2026-06-09,Spring 2026,Tuesday,0,0,,0,0,1.0,4.0,1,1,DSA 201,Pre-Exam (1-3d),1,0
+2026-06-10,Spring 2026,Wednesday,0,1,DSA 201,1,1,0.0,5.0,0,0,DSA 201,Exam Day,1,0
+2026-09-27,Fall 2026,Sunday,1,0,,0,0,42.0,,0,0,IE 311,Normal Semester,0,0
+2026-09-28,Fall 2026,Monday,0,0,,0,0,41.0,,0,0,IE 311,Normal Semester,0,0
+2026-09-29,Fall 2026,Tuesday,0,0,,0,0,40.0,,0,0,IE 311,Normal Semester,0,0
+2026-09-30,Fall 2026,Wednesday,0,0,,0,0,39.0,,0,0,IE 311,Normal Semester,0,0
+2026-10-01,Fall 2026,Thursday,0,0,,0,0,38.0,,0,0,IE 311,Normal Semester,0,0
+2026-10-02,Fall 2026,Friday,0,0,,0,0,37.0,,0,0,IE 311,Normal Semester,0,0
+2026-10-03,Fall 2026,Saturday,1,0,,0,0,36.0,,0,0,IE 311,Normal Semester,0,0
+2026-10-04,Fall 2026,Sunday,1,0,,0,0,35.0,,0,0,IE 311,Normal Semester,0,0
+2026-10-05,Fall 2026,Monday,0,0,,0,0,34.0,,0,0,IE 311,Normal Semester,0,0
+2026-10-06,Fall 2026,Tuesday,0,0,,0,0,33.0,,0,0,IE 311,Normal Semester,0,0
+2026-10-07,Fall 2026,Wednesday,0,0,,0,0,32.0,,0,0,IE 311,Normal Semester,0,0
+2026-10-08,Fall 2026,Thursday,0,0,,0,0,31.0,,0,0,IE 311,Normal Semester,0,0
+2026-10-09,Fall 2026,Friday,0,0,,0,0,30.0,,0,0,IE 311,Normal Semester,0,0
+2026-10-10,Fall 2026,Saturday,1,0,,0,0,29.0,,0,0,IE 311,Normal Semester,0,0
+2026-10-11,Fall 2026,Sunday,1,0,,0,0,28.0,,0,0,IE 311,Normal Semester,0,0
+2026-10-12,Fall 2026,Monday,0,0,,0,0,27.0,,0,0,IE 311,Normal Semester,0,0
+2026-10-13,Fall 2026,Tuesday,0,0,,0,0,26.0,,0,0,IE 311,Normal Semester,0,0
+2026-10-14,Fall 2026,Wednesday,0,0,,0,0,25.0,,0,0,IE 311,Normal Semester,0,0
+2026-10-15,Fall 2026,Thursday,0,0,,0,0,24.0,,0,0,IE 311,Normal Semester,0,0
+2026-10-16,Fall 2026,Friday,0,0,,0,0,23.0,,0,0,IE 311,Normal Semester,0,0
+2026-10-17,Fall 2026,Saturday,1,0,,0,0,22.0,,0,0,IE 311,Normal Semester,0,0
+2026-10-18,Fall 2026,Sunday,1,0,,0,0,21.0,,0,0,IE 311,Normal Semester,0,0
+2026-10-19,Fall 2026,Monday,0,0,,0,0,20.0,,0,0,IE 311,Normal Semester,0,0
+2026-10-20,Fall 2026,Tuesday,0,0,,0,0,19.0,,0,0,IE 311,Normal Semester,0,0
+2026-10-21,Fall 2026,Wednesday,0,0,,0,0,18.0,,0,0,IE 311,Normal Semester,0,0
+2026-10-22,Fall 2026,Thursday,0,0,,0,0,17.0,,0,0,IE 311,Normal Semester,0,0
+2026-10-23,Fall 2026,Friday,0,0,,0,0,16.0,,0,0,IE 311,Normal Semester,0,0
+2026-10-24,Fall 2026,Saturday,1,0,,0,0,15.0,,0,0,IE 311,Normal Semester,0,0
+2026-10-25,Fall 2026,Sunday,1,0,,0,0,14.0,,0,0,IE 311,Normal Semester,0,0
+2026-10-26,Fall 2026,Monday,0,0,,0,0,13.0,,0,0,IE 311,Normal Semester,0,0
+2026-10-27,Fall 2026,Tuesday,0,0,,0,0,12.0,,0,0,IE 311,Normal Semester,0,0
+2026-10-28,Fall 2026,Wednesday,0,0,,0,0,11.0,,0,0,IE 311,Normal Semester,0,0
+2026-10-29,Fall 2026,Thursday,0,0,,0,0,10.0,,0,0,IE 311,Normal Semester,0,0
+2026-10-30,Fall 2026,Friday,0,0,,0,0,9.0,,0,0,IE 311,Normal Semester,0,0
+2026-10-31,Fall 2026,Saturday,1,0,,0,0,8.0,,0,0,IE 311,Normal Semester,0,0
+2026-11-01,Fall 2026,Sunday,1,0,,0,0,7.0,,0,1,IE 311,Pre-Exam (4-7d),1,0
+2026-11-02,Fall 2026,Monday,0,0,,0,0,6.0,,0,1,IE 311,Pre-Exam (4-7d),1,0
+2026-11-03,Fall 2026,Tuesday,0,0,,0,0,5.0,,0,1,IE 311,Pre-Exam (4-7d),1,0
+2026-11-04,Fall 2026,Wednesday,0,0,,0,0,4.0,,0,1,IE 311,Pre-Exam (4-7d),1,0
+2026-11-05,Fall 2026,Thursday,0,0,,0,0,3.0,,1,1,IE 311,Pre-Exam (1-3d),1,0
+2026-11-06,Fall 2026,Friday,0,0,,0,0,2.0,,1,1,IE 311,Pre-Exam (1-3d),1,0
+2026-11-07,Fall 2026,Saturday,1,0,,0,0,1.0,,1,1,IE 311,Pre-Exam (1-3d),1,0
+2026-11-08,Fall 2026,Sunday,1,1,IE 311,0,1,0.0,,0,1,IE 311,Exam Day,1,0
+2026-11-09,Fall 2026,Monday,0,0,,0,0,6.0,1.0,0,1,DSA 210,Pre-Exam (4-7d),1,1
+2026-11-10,Fall 2026,Tuesday,0,0,,0,0,5.0,2.0,0,1,DSA 210,Pre-Exam (4-7d),1,1
+2026-11-11,Fall 2026,Wednesday,0,0,,0,0,4.0,3.0,0,1,DSA 210,Pre-Exam (4-7d),1,0
+2026-11-12,Fall 2026,Thursday,0,0,,0,0,3.0,4.0,1,1,DSA 210,Pre-Exam (1-3d),1,0
+2026-11-13,Fall 2026,Friday,0,0,,0,0,2.0,5.0,1,1,DSA 210,Pre-Exam (1-3d),1,0
+2026-11-14,Fall 2026,Saturday,1,0,,0,0,1.0,6.0,1,2,DSA 210,Pre-Exam (1-3d),1,0
+2026-11-15,Fall 2026,Sunday,1,1,DSA 210,0,1,0.0,7.0,0,1,DSA 210,Exam Day,1,0
+2026-11-16,Fall 2026,Monday,0,0,,0,0,5.0,1.0,0,1,ACC 201,Pre-Exam (4-7d),1,1
+2026-11-17,Fall 2026,Tuesday,0,0,,0,0,4.0,2.0,0,1,ACC 201,Pre-Exam (4-7d),1,1
+2026-11-18,Fall 2026,Wednesday,0,0,,0,0,3.0,3.0,1,1,ACC 201,Pre-Exam (1-3d),1,0
+2026-11-19,Fall 2026,Thursday,0,0,,0,0,2.0,4.0,1,1,ACC 201,Pre-Exam (1-3d),1,0
+2026-11-20,Fall 2026,Friday,0,0,,0,0,1.0,5.0,1,1,ACC 201,Pre-Exam (1-3d),1,0
+2026-11-21,Fall 2026,Saturday,1,1,ACC 201,0,1,0.0,6.0,0,2,ACC 201,Exam Day,1,0
+2026-11-22,Fall 2026,Sunday,1,0,,0,0,6.0,1.0,0,2,"IE 404, MATH 306",Pre-Exam (4-7d),1,1
+2026-11-23,Fall 2026,Monday,0,0,,0,0,5.0,2.0,0,2,"IE 404, MATH 306",Pre-Exam (4-7d),1,1
+2026-11-24,Fall 2026,Tuesday,0,0,,0,0,4.0,3.0,0,2,"IE 404, MATH 306",Pre-Exam (4-7d),1,0
+2026-11-25,Fall 2026,Wednesday,0,0,,0,0,3.0,4.0,2,2,"IE 404, MATH 306",Pre-Exam (1-3d),1,0
+2026-11-26,Fall 2026,Thursday,0,0,,0,0,2.0,5.0,2,2,"IE 404, MATH 306",Pre-Exam (1-3d),1,0
+2026-11-27,Fall 2026,Friday,0,0,,0,0,1.0,6.0,2,2,"IE 404, MATH 306",Pre-Exam (1-3d),1,0
+2026-11-28,Fall 2026,Saturday,1,2,"IE 404, MATH 306",0,1,0.0,7.0,0,0,"IE 404, MATH 306",Exam Day,1,0
+2026-11-29,Fall 2026,Sunday,1,0,,0,0,14.0,1.0,0,0,IE 311,Post-Exam (1-2d),0,1
+2026-11-30,Fall 2026,Monday,0,0,,0,0,13.0,2.0,0,0,IE 311,Post-Exam (1-2d),0,1
+2026-12-01,Fall 2026,Tuesday,0,0,,0,0,12.0,3.0,0,0,IE 311,Normal Semester,0,0
+2026-12-02,Fall 2026,Wednesday,0,0,,0,0,11.0,4.0,0,0,IE 311,Normal Semester,0,0
+2026-12-03,Fall 2026,Thursday,0,0,,0,0,10.0,5.0,0,0,IE 311,Normal Semester,0,0
+2026-12-04,Fall 2026,Friday,0,0,,0,0,9.0,6.0,0,0,IE 311,Normal Semester,0,0
+2026-12-05,Fall 2026,Saturday,1,0,,0,0,8.0,7.0,0,0,IE 311,Normal Semester,0,0
+2026-12-06,Fall 2026,Sunday,1,0,,0,0,7.0,8.0,0,1,IE 311,Pre-Exam (4-7d),1,0
+2026-12-07,Fall 2026,Monday,0,0,,0,0,6.0,9.0,0,1,IE 311,Pre-Exam (4-7d),1,0
+2026-12-08,Fall 2026,Tuesday,0,0,,0,0,5.0,10.0,0,1,IE 311,Pre-Exam (4-7d),1,0
+2026-12-09,Fall 2026,Wednesday,0,0,,0,0,4.0,11.0,0,1,IE 311,Pre-Exam (4-7d),1,0
+2026-12-10,Fall 2026,Thursday,0,0,,0,0,3.0,12.0,1,1,IE 311,Pre-Exam (1-3d),1,0
+2026-12-11,Fall 2026,Friday,0,0,,0,0,2.0,13.0,1,1,IE 311,Pre-Exam (1-3d),1,0
+2026-12-12,Fall 2026,Saturday,1,0,,0,0,1.0,14.0,1,1,IE 311,Pre-Exam (1-3d),1,0
+2026-12-13,Fall 2026,Sunday,1,1,IE 311,0,1,0.0,15.0,0,0,IE 311,Exam Day,1,0
+2026-12-14,Fall 2026,Monday,0,0,,0,0,,1.0,0,0,,Post-Exam (1-2d),0,1
+2026-12-15,Fall 2026,Tuesday,0,0,,0,0,,2.0,0,0,,Post-Exam (1-2d),0,1
