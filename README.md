@@ -1,5 +1,9 @@
 # Exam Periods and Personal Spending Habits (DSA210)
 
+**Interactive Dashboard:** [Open Live Dashboard](https://alicandervisaslan.github.io/DSA210-Project/)
+
+[![Interactive Dashboard Preview](figures/dashboard_preview.png)](https://alicandervisaslan.github.io/DSA210-Project/)
+
 This project looks at how Sabanci University exam weeks affect my daily card spending, food and coffee orders, and food delivery habits. It merges my anonymized Is Bankasi POS transactions with my exam schedule across Spring 2026 and Fall 2026.
 
 ## Key Findings
@@ -37,6 +41,9 @@ Splitting the semester into five periods shows spending peaking in the 1-3 days 
 | Post-Exam (1-2d) | 8 | 1,008.8 | 841.2 | 25.0% |
 
 ![Category Breakdown Exam vs Normal](figures/03_category_breakdown_exam_vs_normal.png)
+
+Checking behind the category averages shows that the median "Other" transaction barely changes (340.0 TL in exam windows vs. 322.4 TL on normal days), so its higher mean is mostly driven by a few irregular one-off purchases (fuel, travel, and online retail) rather than exam stress.
+
 
 ## Hypothesis Testing
 
@@ -85,6 +92,8 @@ DSA210-Project/
 │   ├── daily_spending_merged.csv
 │   ├── exams_schedule.csv
 │   └── transactions_anonymized.csv
+├── docs/
+│   └── index.html
 ├── figures/
 ├── notebooks/
 │   ├── 01_data_cleaning.ipynb

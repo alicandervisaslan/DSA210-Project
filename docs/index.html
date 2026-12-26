@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exam Stress vs. My Wallet - DSA210</title>
+  <script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --orange: #ea580c;
+      --orange-soft: #fff7ed;
+      --green: #15803d;
+      --green-bg: #dcfce7;
+      --gray-bg: #f1f5f9;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 28px 20px 60px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 22px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.8rem;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+      max-width: 720px;
+    }
+    .repo-btn {
+      display: inline-block;
+      padding: 10px 16px;
+      background: var(--text);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .repo-btn:hover { opacity: 0.88; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+    .kpi-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .kpi-val {
+      font-size: 1.7rem;
+      font-weight: 700;
+      margin: 4px 0 2px;
+    }
+    .kpi-sub {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .myth-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .myth-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 15px 17px;
+    }
+    .myth-card.orange { border-left-color: var(--orange); }
+    .myth-card.green { border-left-color: var(--green); }
+    .myth-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .myth-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      margin-bottom: 5px;
+    }
+    .myth-body {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin: 0;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    h2 {
+      margin: 0;
+      font-size: 1.12rem;
+    }
+    .note {
+      margin: 8px 0 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .btn-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 6px 11px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      font-weight: 500;
+    }
+    .filter-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .preset-btn {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--text);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .preset-btn.active {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(440px, 1fr));
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+    .two-col .card { margin-bottom: 0; }
+    details {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.94rem;
+      color: var(--text);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      margin-top: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+    .badge-yes { background: var(--green-bg); color: var(--green); }
+    .badge-no { background: var(--gray-bg); color: var(--muted); }
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .sim-control {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.84rem;
+    }
+    .sim-control label {
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+    }
+    select, input[type="range"] {
+      width: 100%;
+      padding: 6px 8px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.86rem;
+    }
+    input[type="range"] { padding: 0; }
+    .sim-output {
+      margin-top: 16px;
+      padding: 14px 16px;
+      background: var(--accent-soft);
+      border-radius: 8px;
+      text-align: center;
+    }
+    .sim-output.high { background: var(--orange-soft); }
+    .sim-prob {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 2px 0;
+    }
+    .sim-output.high .sim-prob { color: var(--orange); }
+    .bar-track {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0 6px;
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--accent);
+      transition: width 0.2s ease, background 0.2s ease;
+    }
+    .sim-output.high .bar-fill { background: var(--orange); }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+      margin-top: 26px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    @media (max-width: 640px) {
+      .two-col { grid-template-columns: 1fr; }
+      .sim-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Exam Stress vs. My Wallet</h1>
+        <p class="subtitle">Tracking 195 active Sabanci University semester days (Spring & Fall 2026), 22 exams, and 664 anonymized card transactions to see how midterm and final weeks reshape daily spending.</p>
+      </div>
+      <a class="repo-btn" href="https://github.com/alicandervisaslan/DSA210-Project" target="_blank">View GitHub Repo</a>
+    </header>
+
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label">Exam-Window Spend</div>
+        <div class="kpi-val">+39.1%</div>
+        <div class="kpi-sub">1,343 vs. 965 TL/day (p = 0.0013)</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Food & Coffee Orders</div>
+        <div class="kpi-val">2.23 / day</div>
+        <div class="kpi-sub">Up from 1.58/day (p = 0.0008)</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">10:00 AM Campus Runs</div>
+        <div class="kpi-val">2.3x higher</div>
+        <div class="kpi-sub">8.7% vs. 3.8% of txns (late night flat)</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Delivery ML Predictor</div>
+        <div class="kpi-val">0.626 AUC</div>
+        <div class="kpi-sub">+0.029 lift from adding exam features</div>
+      </div>
+    </div>
+
+    <div class="myth-grid">
+      <div class="myth-card orange">
+        <div class="myth-tag">Surprise Finding</div>
+        <div class="myth-title">No late-night stress binge</div>
+        <p class="myth-body">Late-night orders (22:00-04:59) barely move (13.3% to 15.1%, p = 0.59). The real shift is morning campus coffee/food at 10:00 AM.</p>
+      </div>
+      <div class="myth-card">
+        <div class="myth-tag">Behavior Swap</div>
+        <div class="myth-title">Too busy to sit down and eat</div>
+        <p class="myth-body">Food Delivery (+98 TL/day) and Campus Food (+98 TL/day) jump during exam weeks, while Dining & Cafes is the only category that drops (144 to 80 TL).</p>
+      </div>
+      <div class="myth-card green">
+        <div class="myth-tag">Inflation Check</div>
+        <div class="myth-title">More orders, not just higher prices</div>
+        <p class="myth-body">Daily food/coffee order count jumps 41% (p = 0.0008). Meanwhile, median "Other" purchase size stays flat (340 vs. 322 TL); one-offs drive its higher mean.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2>Daily Spending Timeline & All 22 Exams</h2>
+        <div class="btn-group" id="sem-buttons">
+          <button class="filter-btn active" onclick="renderTimeline('All', this)">All Semesters</button>
+          <button class="filter-btn" onclick="renderTimeline('Spring 2026', this)">Spring 2026</button>
+          <button class="filter-btn" onclick="renderTimeline('Fall 2026', this)">Fall 2026</button>
+        </div>
+      </div>
+      <div id="timeline-chart" style="height: 350px;"></div>
+      <p class="note">Red dotted lines mark exam dates. Hover over any day to see exact spend, delivery status, and the next exam on the calendar.</p>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <div class="card-header">
+          <h2>The Pre-Exam Crunch Curve</h2>
+          <div class="btn-group" id="period-buttons">
+            <button class="filter-btn active" onclick="renderPeriods('mean_spend', 'Mean Daily Spend (TL)', this)">Mean TL</button>
+            <button class="filter-btn" onclick="renderPeriods('median_spend', 'Median Daily Spend (TL)', this)">Median TL</button>
+            <button class="filter-btn" onclick="renderPeriods('food_coffee', 'Food & Coffee (TL)', this)">Food/Coffee</button>
+            <button class="filter-btn" onclick="renderPeriods('delivery_rate', 'Delivery Day Rate (%)', this)">Delivery %</button>
+          </div>
+        </div>
+        <div id="period-chart" style="height: 330px;"></div>
+        <p class="note">Spending peaks 1-3 days before an exam and drops right after exams finish (Post-Exam n = 8 days).</p>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>Where the Money Shifts (Exam vs. Normal)</h2>
+        </div>
+        <div id="category-chart" style="height: 330px;"></div>
+        <p class="note">Convenience replaces sit-down dining. The "Other" gap comes from irregular one-off purchases (fuel, travel, online retail) rather than exam habits.</p>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <div class="card-header">
+          <h2>Which Exam Hurt My Wallet Most?</h2>
+          <div class="btn-group" id="course-buttons">
+            <button class="filter-btn active" onclick="renderCourses('avg_total', 'Avg Daily Total Spend (TL)', this)">Total Spend</button>
+            <button class="filter-btn" onclick="renderCourses('avg_food', 'Avg Daily Food & Coffee (TL)', this)">Food & Coffee</button>
+          </div>
+        </div>
+        <div id="course-chart" style="height: 350px;"></div>
+        <p class="note">Top 10 exam crunch windows (3 days before exam through exam day). Orange bars mark double-exam days.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>The 24-Hour Campus Clock</h2>
+        </div>
+        <div id="hourly-chart" style="height: 350px;"></div>
+        <p class="note">Shaded gray zones show late-night hours (22:00-04:59). Exam-window purchases spike around 10:00 AM (8.7% vs. 3.8%) rather than midnight.</p>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <div class="card-header">
+          <h2>Interactive Delivery Day Simulator</h2>
+        </div>
+        <p class="note" style="margin-top: 0; margin-bottom: 10px;">Powered by the real Logistic Regression model from Notebook 04. Try a preset or drag the sliders:</p>
+        <div class="btn-group" id="preset-buttons">
+          <button class="preset-btn" onclick="applyPreset('chill', this)">Chill Normal Week</button>
+          <button class="preset-btn active" onclick="applyPreset('crunch', this)">Midterm Crunch (2d out)</button>
+          <button class="preset-btn" onclick="applyPreset('panic', this)">Double-Exam Panic</button>
+        </div>
+        <div class="sim-grid">
+          <div class="sim-control">
+            <label for="sim-sem">Semester</label>
+            <select id="sim-sem" onchange="updateSim()">
+              <option value="0">Spring 2026</option>
+              <option value="1" selected>Fall 2026</option>
+            </select>
+          </div>
+          <div class="sim-control">
+            <label for="sim-dow">Day of Week</label>
+            <select id="sim-dow" onchange="updateSim()">
+              <option value="Monday">Monday</option>
+              <option value="Tuesday">Tuesday</option>
+              <option value="Wednesday">Wednesday</option>
+              <option value="Thursday">Thursday</option>
+              <option value="Friday">Friday</option>
+              <option value="Saturday">Saturday</option>
+              <option value="Sunday">Sunday</option>
+            </select>
+          </div>
+          <div class="sim-control">
+            <label for="sim-days">Days to Next Exam <span id="val-days">2d</span></label>
+            <input id="sim-days" type="range" min="0" max="30" value="2" oninput="updateSim()" />
+          </div>
+          <div class="sim-control">
+            <label for="sim-ex7">Exams in Next 7 Days <span id="val-ex7">2</span></label>
+            <input id="sim-ex7" type="range" min="0" max="5" value="2" oninput="updateSim()" />
+          </div>
+          <div class="sim-control">
+            <label for="sim-rate">Recent 7d Delivery Rate <span id="val-rate">60%</span></label>
+            <input id="sim-rate" type="range" min="0" max="100" step="10" value="60" oninput="updateSim()" />
+          </div>
+          <div class="sim-control">
+            <label for="sim-spend">Recent 7d Avg Spend <span id="val-spend">1,400 TL</span></label>
+            <input id="sim-spend" type="range" min="200" max="2500" step="100" value="1400" oninput="updateSim()" />
+          </div>
+        </div>
+        <div class="sim-output" id="sim-box">
+          <div class="kpi-label">Predicted Delivery Probability</div>
+          <div class="sim-prob" id="sim-prob">--%</div>
+          <div class="bar-track"><div class="bar-fill" id="sim-bar" style="width: 50%;"></div></div>
+          <div class="kpi-sub" id="sim-verdict">Adjust sliders or click a preset above</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>ML Ablation: Do Exam Features Actually Help?</h2>
+        </div>
+        <div id="ablation-chart" style="height: 310px;"></div>
+        <p class="note">Adding the 9 exam-proximity features improves delivery ROC-AUC for both Logistic Regression (0.597 to 0.626) and Random Forest (0.587 to 0.614), and cuts Random Forest spend MAE from 658.5 to 646.7 TL.</p>
+      </div>
+    </div>
+
+    <details>
+      <summary>View Full Hypothesis Testing Scorecard (6 of 9 Significant at alpha = 0.05)</summary>
+      <div style="overflow-x: auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Metric</th>
+              <th>Test</th>
+              <th>Statistic</th>
+              <th>p-value</th>
+              <th>Effect Size</th>
+              <th>Result</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>H1a</td><td>Daily total_spend (Exam Win vs. Non-Exam)</td><td>Mann-Whitney U</td><td>U = 6018.5</td><td>0.0013</td><td>r = 0.266</td><td><span class="badge badge-yes">Significant</span></td></tr>
+            <tr><td>H1b</td><td>Daily total_spend (Pre-Exam 1-3d vs. Normal)</td><td>Mann-Whitney U</td><td>U = 2538.0</td><td>0.0037</td><td>r = 0.312</td><td><span class="badge badge-yes">Significant</span></td></tr>
+            <tr><td>H2a</td><td>Daily food_coffee_spend (TL)</td><td>Mann-Whitney U</td><td>U = 5838.0</td><td>0.0058</td><td>r = 0.228</td><td><span class="badge badge-yes">Significant</span></td></tr>
+            <tr><td>H2b</td><td>Daily food_coffee_txns (count)</td><td>Mann-Whitney U</td><td>U = 6040.0</td><td>0.0008</td><td>r = 0.271</td><td><span class="badge badge-yes">Significant</span></td></tr>
+            <tr><td>H2c</td><td>Daily food_coffee_share</td><td>Mann-Whitney U</td><td>U = 4636.5</td><td>0.7667</td><td>r = -0.025</td><td><span class="badge badge-no">Not Sig.</span></td></tr>
+            <tr><td>H3</td><td>Delivery day rate (ordered_delivery)</td><td>Chi-square</td><td>chi2 = 3.24</td><td>0.0719</td><td>OR = 1.76</td><td><span class="badge badge-no">Not Sig.</span></td></tr>
+            <tr><td>H4</td><td>Late-night txn share (22:00-04:59)</td><td>Chi-square</td><td>chi2 = 0.29</td><td>0.5883</td><td>OR = 1.16</td><td><span class="badge badge-no">Not Sig.</span></td></tr>
+            <tr><td>H5a</td><td>total_spend across 5 periods</td><td>Kruskal-Wallis</td><td>H = 12.90</td><td>0.0118</td><td>eps2 = 0.047</td><td><span class="badge badge-yes">Significant</span></td></tr>
+            <tr><td>H5b</td><td>food_coffee_spend across 5 periods</td><td>Kruskal-Wallis</td><td>H = 9.79</td><td>0.0441</td><td>eps2 = 0.030</td><td><span class="badge badge-yes">Significant</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+
+    <footer>
+      DSA210 Term Project - Sabanci University | Anonymized personal data only; raw bank exports excluded from GitHub.
+    </footer>
+  </div>
+
+  <script>
+    const DATA = {"daily": [{"date": "2026-02-16", "semester": "Spring 2026", "period": "Normal Semester", "total_spend": 1738.0, "rolling_7d": 1738.0, "food_coffee": 800.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "ENS 208"}, {"date": "2026-02-17", "semester": "Spring 2026", "period": "Normal Semester", "total_spend": 878.0, "rolling_7d": 1308.0, "food_coffee": 878.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "ENS 208"}, {"date": "2026-02-18", "semester": "Spring 2026", "period": "Normal Semester", "total_spend": 0.0, "rolling_7d": 872.0, "food_coffee": 0.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "ENS 208"}, {"date": "2026-02-19", "semester": "Spring 2026", "period": "Normal Semester", "total_spend": 1088.5, "rolling_7d": 926.1, "food_coffee": 1000.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "ENS 208"}, {"date": "2026-02-20", "semester": "Spring 2026", "period": "Normal Semester", "total_spend": 1752.0, "rolling_7d": 1091.3, "food_coffee": 952.0, "delivery_spend": 704.0, "ordered_delivery": 1, "next_course": "ENS 208"}, {"date": "2026-02-21", "semester": "Spring 2026", "period": "Normal Semester", "total_spend": 1375.8, "rolling_7d": 1138.7, "food_coffee": 431.0, "delivery_spend": 431.0, "ordered_delivery": 1, "next_course": "ENS 208"}, {"date": "2026-02-22", "semester": "Spring 2026", "period": "Normal Semester", "total_spend": 975.0, "rolling_7d": 1115.3, "food_coffee": 0.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "ENS 208"}, {"date": "2026-02-23", "semester": "Spring 2026", "period": "Normal Semester", "total_spend": 1305.0, "rolling_7d": 1053.5, "food_coffee": 705.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "ENS 208"}, {"date": "2026-02-24", "semester": "Spring 2026", "period": "Normal Semester", "total_spend": 806.6, "rolling_7d": 1043.3, "food_coffee": 750.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "ENS 208"}, {"date": "2026-02-25", "semester": "Spring 2026", "period": "Normal Semester", "total_spend": 1452.0, "rolling_7d": 1250.7, "food_coffee": 790.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "ENS 208"}, {"date": "2026-02-26", "semester": "Spring 2026", "period": "Normal Semester", "total_spend": 996.5, "rolling_7d": 1237.6, "food_coffee": 702.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "ENS 208"}, {"date": "2026-02-27", "semester": "Spring 2026", "period": "Normal Semester", "total_spend": 1066.8, "rolling_7d": 1139.7, "food_coffee": 482.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "ENS 208"}, {"date": "2026-02-28", "semester": "Spring 2026", "period": "Normal Semester", "total_spend": 2219.9, "rolling_7d": 1260.3, "food_coffee": 30.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "ENS 208"}, {"date": "2026-03-01", "semester": "Spring 2026", "period": "Normal Semester", "total_spend": 2733.5, "rolling_7d": 1511.5, "food_coffee": 1538.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "ENS 208"}, {"date": "2026-03-02", "semester": "Spring 2026", "period": "Normal Semester", "total_spend": 593.2, "rolling_7d": 1409.8, "food_coffee": 500.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "ENS 208"}, {"date": "2026-03-03", "semester": "Spring 2026", "period": "Normal Semester", "total_spend": 740.0, "rolling_7d": 1400.3, "food_coffee": 340.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "ENS 208"}, {"date": "2026-03-04", "semester": "Spring 2026", "period": "Normal Semester", "total_spend": 2490.0, "rolling_7d": 1548.6, "food_coffee": 1648.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "ENS 208"}, {"date": "2026-03-05", "semester": "Spring 2026", "period": "Normal Semester", "total_spend": 140.0, "rolling_7d": 1426.2, "food_coffee": 140.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "ENS 208"}, {"date": "2026-03-06", "semester": "Spring 2026", "period": "Normal Semester", "total_spend": 2513.9, "rolling_7d": 1632.9, "food_coffee": 1266.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "ENS 208"}, {"date": "2026-03-07", "semester": "Spring 2026", "period": "Normal Semester", "total_spend": 1764.0, "rolling_7d": 1567.8, "food_coffee": 0.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "ENS 208"}, {"date": "2026-03-08", "semester": "Spring 2026", "period": "Normal Semester", "total_spend": 900.0, "rolling_7d": 1305.9, "food_coffee": 0.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "ENS 208"}, {"date": "2026-03-09", "semester": "Spring 2026", "period": "Normal Semester", "total_spend": 1795.0, "rolling_7d": 1477.6, "food_coffee": 1180.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "ENS 208"}, {"date": "2026-03-10", "semester": "Spring 2026", "period": "Normal Semester", "total_spend": 598.0, "rolling_7d": 1457.3, "food_coffee": 598.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "ENS 208"}, {"date": "2026-03-11", "semester": "Spring 2026", "period": "Normal Semester", "total_spend": 772.6, "rolling_7d": 1211.9, "food_coffee": 538.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "ENS 208"}, {"date": "2026-03-12", "semester": "Spring 2026", "period": "Normal Semester", "total_spend": 548.5, "rolling_7d": 1270.3, "food_coffee": 471.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "ENS 208"}, {"date": "2026-03-13", "semester": "Spring 2026", "period": "Normal Semester", "total_spend": 467.4, "rolling_7d": 977.9, "food_coffee": 340.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "ENS 208"}, {"date": "2026-03-14", "semester": "Spring 2026", "period": "Normal Semester", "total_spend": 2244.3, "rolling_7d": 1046.5, "food_coffee": 420.0, "delivery_spend": 420.0, "ordered_delivery": 1, "next_course": "ENS 208"}, {"date": "2026-03-15", "semester": "Spring 2026", "period": "Normal Semester", "total_spend": 2589.0, "rolling_7d": 1287.8, "food_coffee": 230.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "ENS 208"}, {"date": "2026-03-16", "semester": "Spring 2026", "period": "Normal Semester", "total_spend": 1332.5, "rolling_7d": 1221.8, "food_coffee": 320.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "ENS 208"}, {"date": "2026-03-17", "semester": "Spring 2026", "period": "Normal Semester", "total_spend": 1119.0, "rolling_7d": 1296.2, "food_coffee": 879.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "ENS 208"}, {"date": "2026-03-18", "semester": "Spring 2026", "period": "Normal Semester", "total_spend": 985.0, "rolling_7d": 1326.5, "food_coffee": 835.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "ENS 208"}, {"date": "2026-03-19", "semester": "Spring 2026", "period": "Normal Semester", "total_spend": 0.0, "rolling_7d": 1248.2, "food_coffee": 0.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "ENS 208"}, {"date": "2026-03-20", "semester": "Spring 2026", "period": "Normal Semester", "total_spend": 1814.9, "rolling_7d": 1440.7, "food_coffee": 0.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "ENS 208"}, {"date": "2026-03-21", "semester": "Spring 2026", "period": "Normal Semester", "total_spend": 515.0, "rolling_7d": 1193.6, "food_coffee": 190.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "ENS 208"}, {"date": "2026-03-22", "semester": "Spring 2026", "period": "Pre-Exam (4-7d)", "total_spend": 425.0, "rolling_7d": 884.5, "food_coffee": 0.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "ENS 208"}, {"date": "2026-03-23", "semester": "Spring 2026", "period": "Pre-Exam (4-7d)", "total_spend": 0.0, "rolling_7d": 694.1, "food_coffee": 0.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "ENS 208"}, {"date": "2026-03-24", "semester": "Spring 2026", "period": "Pre-Exam (4-7d)", "total_spend": 1482.0, "rolling_7d": 746.0, "food_coffee": 1000.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "ENS 208"}, {"date": "2026-03-25", "semester": "Spring 2026", "period": "Pre-Exam (4-7d)", "total_spend": 1582.9, "rolling_7d": 831.4, "food_coffee": 629.9, "delivery_spend": 279.9, "ordered_delivery": 1, "next_course": "ENS 208"}, {"date": "2026-03-26", "semester": "Spring 2026", "period": "Pre-Exam (1-3d)", "total_spend": 3757.0, "rolling_7d": 1368.1, "food_coffee": 871.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "ENS 208"}, {"date": "2026-03-27", "semester": "Spring 2026", "period": "Pre-Exam (1-3d)", "total_spend": 2758.0, "rolling_7d": 1502.8, "food_coffee": 365.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "ENS 208"}, {"date": "2026-03-28", "semester": "Spring 2026", "period": "Pre-Exam (1-3d)", "total_spend": 0.0, "rolling_7d": 1429.3, "food_coffee": 0.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "ENS 208"}, {"date": "2026-03-29", "semester": "Spring 2026", "period": "Exam Day", "total_spend": 340.0, "rolling_7d": 1417.1, "food_coffee": 340.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "ENS 208"}, {"date": "2026-03-30", "semester": "Spring 2026", "period": "Pre-Exam (4-7d)", "total_spend": 1006.4, "rolling_7d": 1560.9, "food_coffee": 190.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "IE 303"}, {"date": "2026-03-31", "semester": "Spring 2026", "period": "Pre-Exam (4-7d)", "total_spend": 1505.0, "rolling_7d": 1564.2, "food_coffee": 904.0, "delivery_spend": 350.0, "ordered_delivery": 1, "next_course": "IE 303"}, {"date": "2026-04-01", "semester": "Spring 2026", "period": "Pre-Exam (1-3d)", "total_spend": 1544.8, "rolling_7d": 1558.7, "food_coffee": 1444.8, "delivery_spend": 770.8, "ordered_delivery": 1, "next_course": "IE 303"}, {"date": "2026-04-02", "semester": "Spring 2026", "period": "Pre-Exam (1-3d)", "total_spend": 1248.0, "rolling_7d": 1200.3, "food_coffee": 1248.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "IE 303"}, {"date": "2026-04-03", "semester": "Spring 2026", "period": "Pre-Exam (1-3d)", "total_spend": 1205.2, "rolling_7d": 978.5, "food_coffee": 105.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "IE 303"}, {"date": "2026-04-04", "semester": "Spring 2026", "period": "Exam Day", "total_spend": 1349.0, "rolling_7d": 1171.2, "food_coffee": 1349.0, "delivery_spend": 1084.0, "ordered_delivery": 1, "next_course": "IE 303"}, {"date": "2026-04-05", "semester": "Spring 2026", "period": "Exam Day", "total_spend": 2065.3, "rolling_7d": 1417.7, "food_coffee": 708.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "MATH 204, MKTG 301"}, {"date": "2026-04-06", "semester": "Spring 2026", "period": "Pre-Exam (1-3d)", "total_spend": 733.0, "rolling_7d": 1378.6, "food_coffee": 680.0, "delivery_spend": 680.0, "ordered_delivery": 1, "next_course": "DSA 201"}, {"date": "2026-04-07", "semester": "Spring 2026", "period": "Pre-Exam (1-3d)", "total_spend": 881.0, "rolling_7d": 1289.5, "food_coffee": 561.0, "delivery_spend": 270.0, "ordered_delivery": 1, "next_course": "DSA 201"}, {"date": "2026-04-08", "semester": "Spring 2026", "period": "Exam Day", "total_spend": 1267.0, "rolling_7d": 1249.8, "food_coffee": 927.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "DSA 201"}, {"date": "2026-04-09", "semester": "Spring 2026", "period": "Pre-Exam (1-3d)", "total_spend": 1787.4, "rolling_7d": 1326.8, "food_coffee": 593.0, "delivery_spend": 335.0, "ordered_delivery": 1, "next_course": "MATH 203"}, {"date": "2026-04-10", "semester": "Spring 2026", "period": "Pre-Exam (1-3d)", "total_spend": 914.8, "rolling_7d": 1285.4, "food_coffee": 525.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "MATH 203"}, {"date": "2026-04-11", "semester": "Spring 2026", "period": "Pre-Exam (1-3d)", "total_spend": 803.2, "rolling_7d": 1207.4, "food_coffee": 803.2, "delivery_spend": 803.2, "ordered_delivery": 1, "next_course": "MATH 203"}, {"date": "2026-04-12", "semester": "Spring 2026", "period": "Exam Day", "total_spend": 1158.0, "rolling_7d": 1077.8, "food_coffee": 926.0, "delivery_spend": 375.0, "ordered_delivery": 1, "next_course": "MATH 203"}, {"date": "2026-04-13", "semester": "Spring 2026", "period": "Post-Exam (1-2d)", "total_spend": 1527.2, "rolling_7d": 1191.2, "food_coffee": 295.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "ENS 208"}, {"date": "2026-04-14", "semester": "Spring 2026", "period": "Post-Exam (1-2d)", "total_spend": 922.5, "rolling_7d": 1197.2, "food_coffee": 650.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "ENS 208"}, {"date": "2026-04-15", "semester": "Spring 2026", "period": "Normal Semester", "total_spend": 1148.5, "rolling_7d": 1180.2, "food_coffee": 961.0, "delivery_spend": 300.0, "ordered_delivery": 1, "next_course": "ENS 208"}, {"date": "2026-04-16", "semester": "Spring 2026", "period": "Normal Semester", "total_spend": 899.9, "rolling_7d": 1053.4, "food_coffee": 730.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "ENS 208"}, {"date": "2026-04-17", "semester": "Spring 2026", "period": "Normal Semester", "total_spend": 1302.0, "rolling_7d": 1108.8, "food_coffee": 835.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "ENS 208"}, {"date": "2026-04-18", "semester": "Spring 2026", "period": "Normal Semester", "total_spend": 404.8, "rolling_7d": 1051.8, "food_coffee": 404.8, "delivery_spend": 404.8, "ordered_delivery": 1, "next_course": "ENS 208"}, {"date": "2026-04-19", "semester": "Spring 2026", "period": "Normal Semester", "total_spend": 1135.0, "rolling_7d": 1048.6, "food_coffee": 60.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "ENS 208"}, {"date": "2026-04-20", "semester": "Spring 2026", "period": "Normal Semester", "total_spend": 1015.0, "rolling_7d": 975.4, "food_coffee": 1015.0, "delivery_spend": 1015.0, "ordered_delivery": 1, "next_course": "ENS 208"}, {"date": "2026-04-21", "semester": "Spring 2026", "period": "Normal Semester", "total_spend": 707.4, "rolling_7d": 944.7, "food_coffee": 552.4, "delivery_spend": 252.4, "ordered_delivery": 1, "next_course": "ENS 208"}, {"date": "2026-04-22", "semester": "Spring 2026", "period": "Normal Semester", "total_spend": 1543.5, "rolling_7d": 1001.1, "food_coffee": 318.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "ENS 208"}, {"date": "2026-04-23", "semester": "Spring 2026", "period": "Normal Semester", "total_spend": 290.0, "rolling_7d": 914.0, "food_coffee": 290.0, "delivery_spend": 290.0, "ordered_delivery": 1, "next_course": "ENS 208"}, {"date": "2026-04-24", "semester": "Spring 2026", "period": "Normal Semester", "total_spend": 0.0, "rolling_7d": 728.0, "food_coffee": 0.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "ENS 208"}, {"date": "2026-04-25", "semester": "Spring 2026", "period": "Normal Semester", "total_spend": 1455.8, "rolling_7d": 878.1, "food_coffee": 600.0, "delivery_spend": 355.0, "ordered_delivery": 1, "next_course": "ENS 208"}, {"date": "2026-04-26", "semester": "Spring 2026", "period": "Pre-Exam (4-7d)", "total_spend": 1450.0, "rolling_7d": 923.1, "food_coffee": 630.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "ENS 208"}, {"date": "2026-04-27", "semester": "Spring 2026", "period": "Pre-Exam (4-7d)", "total_spend": 592.0, "rolling_7d": 862.7, "food_coffee": 480.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "ENS 208"}, {"date": "2026-04-28", "semester": "Spring 2026", "period": "Pre-Exam (4-7d)", "total_spend": 1146.0, "rolling_7d": 925.3, "food_coffee": 796.0, "delivery_spend": 257.0, "ordered_delivery": 1, "next_course": "ENS 208"}, {"date": "2026-04-29", "semester": "Spring 2026", "period": "Pre-Exam (4-7d)", "total_spend": 1336.5, "rolling_7d": 895.8, "food_coffee": 1302.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "ENS 208"}, {"date": "2026-04-30", "semester": "Spring 2026", "period": "Pre-Exam (1-3d)", "total_spend": 1639.0, "rolling_7d": 1088.5, "food_coffee": 536.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "ENS 208"}, {"date": "2026-05-01", "semester": "Spring 2026", "period": "Pre-Exam (1-3d)", "total_spend": 1699.3, "rolling_7d": 1331.2, "food_coffee": 1038.0, "delivery_spend": 1038.0, "ordered_delivery": 1, "next_course": "ENS 208"}, {"date": "2026-05-02", "semester": "Spring 2026", "period": "Pre-Exam (1-3d)", "total_spend": 1533.0, "rolling_7d": 1342.3, "food_coffee": 565.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "ENS 208"}, {"date": "2026-05-03", "semester": "Spring 2026", "period": "Exam Day", "total_spend": 1805.0, "rolling_7d": 1393.0, "food_coffee": 805.0, "delivery_spend": 315.0, "ordered_delivery": 1, "next_course": "ENS 208"}, {"date": "2026-05-04", "semester": "Spring 2026", "period": "Pre-Exam (4-7d)", "total_spend": 795.0, "rolling_7d": 1422.0, "food_coffee": 795.0, "delivery_spend": 366.9, "ordered_delivery": 1, "next_course": "MATH 203"}, {"date": "2026-05-05", "semester": "Spring 2026", "period": "Pre-Exam (4-7d)", "total_spend": 1019.0, "rolling_7d": 1403.8, "food_coffee": 789.0, "delivery_spend": 789.0, "ordered_delivery": 1, "next_course": "MATH 203"}, {"date": "2026-05-06", "semester": "Spring 2026", "period": "Pre-Exam (1-3d)", "total_spend": 1053.0, "rolling_7d": 1363.3, "food_coffee": 1000.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "MATH 203"}, {"date": "2026-05-07", "semester": "Spring 2026", "period": "Pre-Exam (1-3d)", "total_spend": 1095.0, "rolling_7d": 1285.6, "food_coffee": 500.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "MATH 203"}, {"date": "2026-05-08", "semester": "Spring 2026", "period": "Pre-Exam (1-3d)", "total_spend": 585.0, "rolling_7d": 1126.4, "food_coffee": 105.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "MATH 203"}, {"date": "2026-05-09", "semester": "Spring 2026", "period": "Exam Day", "total_spend": 1152.9, "rolling_7d": 1072.1, "food_coffee": 824.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "MATH 203"}, {"date": "2026-05-10", "semester": "Spring 2026", "period": "Exam Day", "total_spend": 1524.0, "rolling_7d": 1032.0, "food_coffee": 954.0, "delivery_spend": 345.0, "ordered_delivery": 1, "next_course": "MATH 204"}, {"date": "2026-05-11", "semester": "Spring 2026", "period": "Pre-Exam (1-3d)", "total_spend": 1229.9, "rolling_7d": 1094.1, "food_coffee": 889.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "IE 303"}, {"date": "2026-05-12", "semester": "Spring 2026", "period": "Exam Day", "total_spend": 1834.0, "rolling_7d": 1210.5, "food_coffee": 128.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "IE 303"}, {"date": "2026-05-13", "semester": "Spring 2026", "period": "Pre-Exam (4-7d)", "total_spend": 1074.9, "rolling_7d": 1213.7, "food_coffee": 973.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "MKTG 301"}, {"date": "2026-05-14", "semester": "Spring 2026", "period": "Pre-Exam (1-3d)", "total_spend": 1112.0, "rolling_7d": 1216.1, "food_coffee": 758.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "MKTG 301"}, {"date": "2026-05-15", "semester": "Spring 2026", "period": "Pre-Exam (1-3d)", "total_spend": 2519.8, "rolling_7d": 1492.5, "food_coffee": 1508.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "MKTG 301"}, {"date": "2026-05-16", "semester": "Spring 2026", "period": "Pre-Exam (1-3d)", "total_spend": 1739.0, "rolling_7d": 1576.2, "food_coffee": 1504.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "MKTG 301"}, {"date": "2026-05-17", "semester": "Spring 2026", "period": "Exam Day", "total_spend": 1313.0, "rolling_7d": 1546.1, "food_coffee": 1031.0, "delivery_spend": 675.0, "ordered_delivery": 1, "next_course": "MKTG 301"}, {"date": "2026-05-18", "semester": "Spring 2026", "period": "Post-Exam (1-2d)", "total_spend": 305.0, "rolling_7d": 1413.9, "food_coffee": 305.0, "delivery_spend": 305.0, "ordered_delivery": 1, "next_course": "MATH 204"}, {"date": "2026-05-19", "semester": "Spring 2026", "period": "Post-Exam (1-2d)", "total_spend": 760.0, "rolling_7d": 1260.5, "food_coffee": 0.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "MATH 204"}, {"date": "2026-05-20", "semester": "Spring 2026", "period": "Normal Semester", "total_spend": 3568.0, "rolling_7d": 1616.7, "food_coffee": 3472.0, "delivery_spend": 1180.0, "ordered_delivery": 1, "next_course": "MATH 204"}, {"date": "2026-05-21", "semester": "Spring 2026", "period": "Normal Semester", "total_spend": 905.0, "rolling_7d": 1587.1, "food_coffee": 673.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "MATH 204"}, {"date": "2026-05-22", "semester": "Spring 2026", "period": "Normal Semester", "total_spend": 1687.0, "rolling_7d": 1468.1, "food_coffee": 1623.0, "delivery_spend": 1623.0, "ordered_delivery": 1, "next_course": "MATH 204"}, {"date": "2026-05-23", "semester": "Spring 2026", "period": "Normal Semester", "total_spend": 1064.6, "rolling_7d": 1371.8, "food_coffee": 671.8, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "MATH 204"}, {"date": "2026-05-24", "semester": "Spring 2026", "period": "Normal Semester", "total_spend": 1113.5, "rolling_7d": 1343.3, "food_coffee": 550.0, "delivery_spend": 550.0, "ordered_delivery": 1, "next_course": "MATH 204"}, {"date": "2026-05-25", "semester": "Spring 2026", "period": "Pre-Exam (4-7d)", "total_spend": 1491.4, "rolling_7d": 1512.8, "food_coffee": 1491.4, "delivery_spend": 1491.4, "ordered_delivery": 1, "next_course": "MATH 204"}, {"date": "2026-05-26", "semester": "Spring 2026", "period": "Pre-Exam (4-7d)", "total_spend": 967.9, "rolling_7d": 1542.5, "food_coffee": 220.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "MATH 204"}, {"date": "2026-05-27", "semester": "Spring 2026", "period": "Pre-Exam (4-7d)", "total_spend": 1131.0, "rolling_7d": 1194.3, "food_coffee": 386.0, "delivery_spend": 386.0, "ordered_delivery": 1, "next_course": "MATH 204"}, {"date": "2026-05-28", "semester": "Spring 2026", "period": "Pre-Exam (4-7d)", "total_spend": 1255.0, "rolling_7d": 1244.3, "food_coffee": 560.0, "delivery_spend": 560.0, "ordered_delivery": 1, "next_course": "MATH 204"}, {"date": "2026-05-29", "semester": "Spring 2026", "period": "Pre-Exam (1-3d)", "total_spend": 1856.6, "rolling_7d": 1268.6, "food_coffee": 1272.5, "delivery_spend": 1092.5, "ordered_delivery": 1, "next_course": "MATH 204"}, {"date": "2026-05-30", "semester": "Spring 2026", "period": "Pre-Exam (1-3d)", "total_spend": 621.9, "rolling_7d": 1205.3, "food_coffee": 0.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "MATH 204"}, {"date": "2026-05-31", "semester": "Spring 2026", "period": "Pre-Exam (1-3d)", "total_spend": 704.0, "rolling_7d": 1146.8, "food_coffee": 368.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "MATH 204"}, {"date": "2026-06-01", "semester": "Spring 2026", "period": "Exam Day", "total_spend": 4118.9, "rolling_7d": 1522.2, "food_coffee": 865.5, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "MATH 204"}, {"date": "2026-06-02", "semester": "Spring 2026", "period": "Exam Day", "total_spend": 1289.0, "rolling_7d": 1568.1, "food_coffee": 662.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "IE 303"}, {"date": "2026-06-03", "semester": "Spring 2026", "period": "Exam Day", "total_spend": 1052.0, "rolling_7d": 1556.8, "food_coffee": 512.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "MATH 203"}, {"date": "2026-06-04", "semester": "Spring 2026", "period": "Pre-Exam (1-3d)", "total_spend": 685.0, "rolling_7d": 1475.3, "food_coffee": 545.0, "delivery_spend": 545.0, "ordered_delivery": 1, "next_course": "ENS 208"}, {"date": "2026-06-05", "semester": "Spring 2026", "period": "Exam Day", "total_spend": 917.0, "rolling_7d": 1341.1, "food_coffee": 565.0, "delivery_spend": 255.0, "ordered_delivery": 1, "next_course": "ENS 208"}, {"date": "2026-06-06", "semester": "Spring 2026", "period": "Pre-Exam (4-7d)", "total_spend": 983.7, "rolling_7d": 1392.8, "food_coffee": 0.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "DSA 201"}, {"date": "2026-06-07", "semester": "Spring 2026", "period": "Pre-Exam (1-3d)", "total_spend": 405.0, "rolling_7d": 1350.1, "food_coffee": 405.0, "delivery_spend": 405.0, "ordered_delivery": 1, "next_course": "DSA 201"}, {"date": "2026-06-08", "semester": "Spring 2026", "period": "Pre-Exam (1-3d)", "total_spend": 668.0, "rolling_7d": 857.1, "food_coffee": 668.0, "delivery_spend": 668.0, "ordered_delivery": 1, "next_course": "DSA 201"}, {"date": "2026-06-09", "semester": "Spring 2026", "period": "Pre-Exam (1-3d)", "total_spend": 380.0, "rolling_7d": 727.2, "food_coffee": 240.0, "delivery_spend": 240.0, "ordered_delivery": 1, "next_course": "DSA 201"}, {"date": "2026-06-10", "semester": "Spring 2026", "period": "Exam Day", "total_spend": 675.0, "rolling_7d": 673.4, "food_coffee": 278.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "DSA 201"}, {"date": "2026-09-27", "semester": "Fall 2026", "period": "Normal Semester", "total_spend": 0.0, "rolling_7d": 0.0, "food_coffee": 0.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "IE 311"}, {"date": "2026-09-28", "semester": "Fall 2026", "period": "Normal Semester", "total_spend": 0.0, "rolling_7d": 0.0, "food_coffee": 0.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "IE 311"}, {"date": "2026-09-29", "semester": "Fall 2026", "period": "Normal Semester", "total_spend": 4698.9, "rolling_7d": 1566.3, "food_coffee": 0.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "IE 311"}, {"date": "2026-09-30", "semester": "Fall 2026", "period": "Normal Semester", "total_spend": 652.0, "rolling_7d": 1337.7, "food_coffee": 585.0, "delivery_spend": 585.0, "ordered_delivery": 1, "next_course": "IE 311"}, {"date": "2026-10-01", "semester": "Fall 2026", "period": "Normal Semester", "total_spend": 769.0, "rolling_7d": 1224.0, "food_coffee": 769.0, "delivery_spend": 710.0, "ordered_delivery": 1, "next_course": "IE 311"}, {"date": "2026-10-02", "semester": "Fall 2026", "period": "Normal Semester", "total_spend": 220.0, "rolling_7d": 1056.7, "food_coffee": 220.0, "delivery_spend": 220.0, "ordered_delivery": 1, "next_course": "IE 311"}, {"date": "2026-10-03", "semester": "Fall 2026", "period": "Normal Semester", "total_spend": 420.0, "rolling_7d": 965.7, "food_coffee": 420.0, "delivery_spend": 420.0, "ordered_delivery": 1, "next_course": "IE 311"}, {"date": "2026-10-04", "semester": "Fall 2026", "period": "Normal Semester", "total_spend": 0.0, "rolling_7d": 965.7, "food_coffee": 0.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "IE 311"}, {"date": "2026-10-05", "semester": "Fall 2026", "period": "Normal Semester", "total_spend": 935.0, "rolling_7d": 1099.3, "food_coffee": 935.0, "delivery_spend": 935.0, "ordered_delivery": 1, "next_course": "IE 311"}, {"date": "2026-10-06", "semester": "Fall 2026", "period": "Normal Semester", "total_spend": 120.0, "rolling_7d": 445.1, "food_coffee": 0.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "IE 311"}, {"date": "2026-10-07", "semester": "Fall 2026", "period": "Normal Semester", "total_spend": 461.0, "rolling_7d": 417.9, "food_coffee": 460.0, "delivery_spend": 460.0, "ordered_delivery": 1, "next_course": "IE 311"}, {"date": "2026-10-08", "semester": "Fall 2026", "period": "Normal Semester", "total_spend": 660.0, "rolling_7d": 402.3, "food_coffee": 390.0, "delivery_spend": 390.0, "ordered_delivery": 1, "next_course": "IE 311"}, {"date": "2026-10-09", "semester": "Fall 2026", "period": "Normal Semester", "total_spend": 0.0, "rolling_7d": 370.9, "food_coffee": 0.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "IE 311"}, {"date": "2026-10-10", "semester": "Fall 2026", "period": "Normal Semester", "total_spend": 0.0, "rolling_7d": 310.9, "food_coffee": 0.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "IE 311"}, {"date": "2026-10-11", "semester": "Fall 2026", "period": "Normal Semester", "total_spend": 0.0, "rolling_7d": 310.9, "food_coffee": 0.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "IE 311"}, {"date": "2026-10-12", "semester": "Fall 2026", "period": "Normal Semester", "total_spend": 1715.0, "rolling_7d": 422.3, "food_coffee": 425.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "IE 311"}, {"date": "2026-10-13", "semester": "Fall 2026", "period": "Normal Semester", "total_spend": 565.5, "rolling_7d": 485.9, "food_coffee": 370.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "IE 311"}, {"date": "2026-10-14", "semester": "Fall 2026", "period": "Normal Semester", "total_spend": 715.0, "rolling_7d": 522.2, "food_coffee": 445.0, "delivery_spend": 445.0, "ordered_delivery": 1, "next_course": "IE 311"}, {"date": "2026-10-15", "semester": "Fall 2026", "period": "Normal Semester", "total_spend": 0.0, "rolling_7d": 427.9, "food_coffee": 0.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "IE 311"}, {"date": "2026-10-16", "semester": "Fall 2026", "period": "Normal Semester", "total_spend": 664.0, "rolling_7d": 522.8, "food_coffee": 664.0, "delivery_spend": 664.0, "ordered_delivery": 1, "next_course": "IE 311"}, {"date": "2026-10-17", "semester": "Fall 2026", "period": "Normal Semester", "total_spend": 280.0, "rolling_7d": 562.8, "food_coffee": 280.0, "delivery_spend": 280.0, "ordered_delivery": 1, "next_course": "IE 311"}, {"date": "2026-10-18", "semester": "Fall 2026", "period": "Normal Semester", "total_spend": 0.0, "rolling_7d": 562.8, "food_coffee": 0.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "IE 311"}, {"date": "2026-10-19", "semester": "Fall 2026", "period": "Normal Semester", "total_spend": 510.0, "rolling_7d": 390.7, "food_coffee": 510.0, "delivery_spend": 510.0, "ordered_delivery": 1, "next_course": "IE 311"}, {"date": "2026-10-20", "semester": "Fall 2026", "period": "Normal Semester", "total_spend": 292.0, "rolling_7d": 351.6, "food_coffee": 292.0, "delivery_spend": 265.0, "ordered_delivery": 1, "next_course": "IE 311"}, {"date": "2026-10-21", "semester": "Fall 2026", "period": "Normal Semester", "total_spend": 436.0, "rolling_7d": 311.7, "food_coffee": 436.0, "delivery_spend": 436.0, "ordered_delivery": 1, "next_course": "IE 311"}, {"date": "2026-10-22", "semester": "Fall 2026", "period": "Normal Semester", "total_spend": 270.0, "rolling_7d": 350.3, "food_coffee": 0.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "IE 311"}, {"date": "2026-10-23", "semester": "Fall 2026", "period": "Normal Semester", "total_spend": 790.0, "rolling_7d": 368.3, "food_coffee": 790.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "IE 311"}, {"date": "2026-10-24", "semester": "Fall 2026", "period": "Normal Semester", "total_spend": 429.0, "rolling_7d": 389.6, "food_coffee": 429.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "IE 311"}, {"date": "2026-10-25", "semester": "Fall 2026", "period": "Normal Semester", "total_spend": 351.0, "rolling_7d": 439.7, "food_coffee": 276.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "IE 311"}, {"date": "2026-10-26", "semester": "Fall 2026", "period": "Normal Semester", "total_spend": 415.0, "rolling_7d": 426.1, "food_coffee": 415.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "IE 311"}, {"date": "2026-10-27", "semester": "Fall 2026", "period": "Normal Semester", "total_spend": 0.0, "rolling_7d": 384.4, "food_coffee": 0.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "IE 311"}, {"date": "2026-10-28", "semester": "Fall 2026", "period": "Normal Semester", "total_spend": 3012.1, "rolling_7d": 752.4, "food_coffee": 403.2, "delivery_spend": 403.2, "ordered_delivery": 1, "next_course": "IE 311"}, {"date": "2026-10-29", "semester": "Fall 2026", "period": "Normal Semester", "total_spend": 0.0, "rolling_7d": 713.9, "food_coffee": 0.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "IE 311"}, {"date": "2026-10-30", "semester": "Fall 2026", "period": "Normal Semester", "total_spend": 803.1, "rolling_7d": 715.7, "food_coffee": 713.1, "delivery_spend": 323.1, "ordered_delivery": 1, "next_course": "IE 311"}, {"date": "2026-10-31", "semester": "Fall 2026", "period": "Normal Semester", "total_spend": 656.8, "rolling_7d": 748.3, "food_coffee": 309.0, "delivery_spend": 309.0, "ordered_delivery": 1, "next_course": "IE 311"}, {"date": "2026-11-01", "semester": "Fall 2026", "period": "Pre-Exam (4-7d)", "total_spend": 0.0, "rolling_7d": 698.1, "food_coffee": 0.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "IE 311"}, {"date": "2026-11-02", "semester": "Fall 2026", "period": "Pre-Exam (4-7d)", "total_spend": 1562.0, "rolling_7d": 862.0, "food_coffee": 1117.0, "delivery_spend": 1090.0, "ordered_delivery": 1, "next_course": "IE 311"}, {"date": "2026-11-03", "semester": "Fall 2026", "period": "Pre-Exam (4-7d)", "total_spend": 245.3, "rolling_7d": 897.0, "food_coffee": 175.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "IE 311"}, {"date": "2026-11-04", "semester": "Fall 2026", "period": "Pre-Exam (4-7d)", "total_spend": 0.0, "rolling_7d": 466.7, "food_coffee": 0.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "IE 311"}, {"date": "2026-11-05", "semester": "Fall 2026", "period": "Pre-Exam (1-3d)", "total_spend": 3386.6, "rolling_7d": 950.5, "food_coffee": 1065.0, "delivery_spend": 305.0, "ordered_delivery": 1, "next_course": "IE 311"}, {"date": "2026-11-06", "semester": "Fall 2026", "period": "Pre-Exam (1-3d)", "total_spend": 1078.2, "rolling_7d": 989.8, "food_coffee": 728.2, "delivery_spend": 728.2, "ordered_delivery": 1, "next_course": "IE 311"}, {"date": "2026-11-07", "semester": "Fall 2026", "period": "Pre-Exam (1-3d)", "total_spend": 706.0, "rolling_7d": 996.9, "food_coffee": 706.0, "delivery_spend": 310.0, "ordered_delivery": 1, "next_course": "IE 311"}, {"date": "2026-11-08", "semester": "Fall 2026", "period": "Exam Day", "total_spend": 560.0, "rolling_7d": 1076.9, "food_coffee": 560.0, "delivery_spend": 560.0, "ordered_delivery": 1, "next_course": "IE 311"}, {"date": "2026-11-09", "semester": "Fall 2026", "period": "Pre-Exam (4-7d)", "total_spend": 1845.0, "rolling_7d": 1117.3, "food_coffee": 1845.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "DSA 210"}, {"date": "2026-11-10", "semester": "Fall 2026", "period": "Pre-Exam (4-7d)", "total_spend": 1636.6, "rolling_7d": 1316.1, "food_coffee": 640.0, "delivery_spend": 305.0, "ordered_delivery": 1, "next_course": "DSA 210"}, {"date": "2026-11-11", "semester": "Fall 2026", "period": "Pre-Exam (4-7d)", "total_spend": 1026.3, "rolling_7d": 1462.7, "food_coffee": 756.4, "delivery_spend": 756.4, "ordered_delivery": 1, "next_course": "DSA 210"}, {"date": "2026-11-12", "semester": "Fall 2026", "period": "Pre-Exam (1-3d)", "total_spend": 409.0, "rolling_7d": 1037.3, "food_coffee": 409.0, "delivery_spend": 409.0, "ordered_delivery": 1, "next_course": "DSA 210"}, {"date": "2026-11-13", "semester": "Fall 2026", "period": "Pre-Exam (1-3d)", "total_spend": 3793.0, "rolling_7d": 1425.1, "food_coffee": 1322.0, "delivery_spend": 920.0, "ordered_delivery": 1, "next_course": "DSA 210"}, {"date": "2026-11-14", "semester": "Fall 2026", "period": "Pre-Exam (1-3d)", "total_spend": 1731.3, "rolling_7d": 1571.6, "food_coffee": 0.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "DSA 210"}, {"date": "2026-11-15", "semester": "Fall 2026", "period": "Exam Day", "total_spend": 1670.0, "rolling_7d": 1730.2, "food_coffee": 0.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "DSA 210"}, {"date": "2026-11-16", "semester": "Fall 2026", "period": "Pre-Exam (4-7d)", "total_spend": 0.0, "rolling_7d": 1466.6, "food_coffee": 0.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "ACC 201"}, {"date": "2026-11-17", "semester": "Fall 2026", "period": "Pre-Exam (4-7d)", "total_spend": 585.0, "rolling_7d": 1316.4, "food_coffee": 585.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "ACC 201"}, {"date": "2026-11-18", "semester": "Fall 2026", "period": "Pre-Exam (1-3d)", "total_spend": 1052.5, "rolling_7d": 1320.1, "food_coffee": 1052.5, "delivery_spend": 487.5, "ordered_delivery": 1, "next_course": "ACC 201"}, {"date": "2026-11-19", "semester": "Fall 2026", "period": "Pre-Exam (1-3d)", "total_spend": 4763.0, "rolling_7d": 1942.1, "food_coffee": 914.0, "delivery_spend": 914.0, "ordered_delivery": 1, "next_course": "ACC 201"}, {"date": "2026-11-20", "semester": "Fall 2026", "period": "Pre-Exam (1-3d)", "total_spend": 3040.5, "rolling_7d": 1834.6, "food_coffee": 740.0, "delivery_spend": 459.0, "ordered_delivery": 1, "next_course": "ACC 201"}, {"date": "2026-11-21", "semester": "Fall 2026", "period": "Exam Day", "total_spend": 933.1, "rolling_7d": 1720.6, "food_coffee": 405.0, "delivery_spend": 405.0, "ordered_delivery": 1, "next_course": "ACC 201"}, {"date": "2026-11-22", "semester": "Fall 2026", "period": "Pre-Exam (4-7d)", "total_spend": 6706.8, "rolling_7d": 2440.1, "food_coffee": 749.0, "delivery_spend": 469.0, "ordered_delivery": 1, "next_course": "IE 404, MATH 306"}, {"date": "2026-11-23", "semester": "Fall 2026", "period": "Pre-Exam (4-7d)", "total_spend": 0.0, "rolling_7d": 2440.1, "food_coffee": 0.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "IE 404, MATH 306"}, {"date": "2026-11-24", "semester": "Fall 2026", "period": "Pre-Exam (4-7d)", "total_spend": 750.0, "rolling_7d": 2463.7, "food_coffee": 750.0, "delivery_spend": 350.0, "ordered_delivery": 1, "next_course": "IE 404, MATH 306"}, {"date": "2026-11-25", "semester": "Fall 2026", "period": "Pre-Exam (1-3d)", "total_spend": 824.2, "rolling_7d": 2431.1, "food_coffee": 0.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "IE 404, MATH 306"}, {"date": "2026-11-26", "semester": "Fall 2026", "period": "Pre-Exam (1-3d)", "total_spend": 1054.5, "rolling_7d": 1901.3, "food_coffee": 1054.5, "delivery_spend": 427.0, "ordered_delivery": 1, "next_course": "IE 404, MATH 306"}, {"date": "2026-11-27", "semester": "Fall 2026", "period": "Pre-Exam (1-3d)", "total_spend": 3664.5, "rolling_7d": 1990.4, "food_coffee": 324.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "IE 404, MATH 306"}, {"date": "2026-11-28", "semester": "Fall 2026", "period": "Exam Day", "total_spend": 1115.7, "rolling_7d": 2016.5, "food_coffee": 355.0, "delivery_spend": 355.0, "ordered_delivery": 1, "next_course": "IE 404, MATH 306"}, {"date": "2026-11-29", "semester": "Fall 2026", "period": "Post-Exam (1-2d)", "total_spend": 1828.1, "rolling_7d": 1319.6, "food_coffee": 0.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "IE 311"}, {"date": "2026-11-30", "semester": "Fall 2026", "period": "Post-Exam (1-2d)", "total_spend": 498.0, "rolling_7d": 1390.7, "food_coffee": 0.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "IE 311"}, {"date": "2026-12-01", "semester": "Fall 2026", "period": "Normal Semester", "total_spend": 984.7, "rolling_7d": 1424.3, "food_coffee": 905.0, "delivery_spend": 435.0, "ordered_delivery": 1, "next_course": "IE 311"}, {"date": "2026-12-02", "semester": "Fall 2026", "period": "Normal Semester", "total_spend": 1095.0, "rolling_7d": 1462.9, "food_coffee": 1095.0, "delivery_spend": 600.0, "ordered_delivery": 1, "next_course": "IE 311"}, {"date": "2026-12-03", "semester": "Fall 2026", "period": "Normal Semester", "total_spend": 1117.0, "rolling_7d": 1471.9, "food_coffee": 1117.0, "delivery_spend": 663.0, "ordered_delivery": 1, "next_course": "IE 311"}, {"date": "2026-12-04", "semester": "Fall 2026", "period": "Normal Semester", "total_spend": 1515.0, "rolling_7d": 1164.8, "food_coffee": 1515.0, "delivery_spend": 270.0, "ordered_delivery": 1, "next_course": "IE 311"}, {"date": "2026-12-05", "semester": "Fall 2026", "period": "Normal Semester", "total_spend": 430.0, "rolling_7d": 1066.8, "food_coffee": 430.0, "delivery_spend": 430.0, "ordered_delivery": 1, "next_course": "IE 311"}, {"date": "2026-12-06", "semester": "Fall 2026", "period": "Pre-Exam (4-7d)", "total_spend": 780.0, "rolling_7d": 917.1, "food_coffee": 350.0, "delivery_spend": 350.0, "ordered_delivery": 1, "next_course": "IE 311"}, {"date": "2026-12-07", "semester": "Fall 2026", "period": "Pre-Exam (4-7d)", "total_spend": 1707.6, "rolling_7d": 1089.9, "food_coffee": 1328.0, "delivery_spend": 1328.0, "ordered_delivery": 1, "next_course": "IE 311"}, {"date": "2026-12-08", "semester": "Fall 2026", "period": "Pre-Exam (4-7d)", "total_spend": 2295.0, "rolling_7d": 1277.1, "food_coffee": 1475.0, "delivery_spend": 580.0, "ordered_delivery": 1, "next_course": "IE 311"}, {"date": "2026-12-09", "semester": "Fall 2026", "period": "Pre-Exam (4-7d)", "total_spend": 1098.0, "rolling_7d": 1277.5, "food_coffee": 570.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "IE 311"}, {"date": "2026-12-10", "semester": "Fall 2026", "period": "Pre-Exam (1-3d)", "total_spend": 737.0, "rolling_7d": 1223.2, "food_coffee": 737.0, "delivery_spend": 737.0, "ordered_delivery": 1, "next_course": "IE 311"}, {"date": "2026-12-11", "semester": "Fall 2026", "period": "Pre-Exam (1-3d)", "total_spend": 696.3, "rolling_7d": 1106.3, "food_coffee": 395.0, "delivery_spend": 395.0, "ordered_delivery": 1, "next_course": "IE 311"}, {"date": "2026-12-12", "semester": "Fall 2026", "period": "Pre-Exam (1-3d)", "total_spend": 1276.7, "rolling_7d": 1227.2, "food_coffee": 597.0, "delivery_spend": 417.0, "ordered_delivery": 1, "next_course": "IE 311"}, {"date": "2026-12-13", "semester": "Fall 2026", "period": "Exam Day", "total_spend": 1265.5, "rolling_7d": 1296.6, "food_coffee": 270.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "IE 311"}, {"date": "2026-12-14", "semester": "Fall 2026", "period": "Post-Exam (1-2d)", "total_spend": 2230.0, "rolling_7d": 1371.2, "food_coffee": 2230.0, "delivery_spend": 470.0, "ordered_delivery": 1, "next_course": "None"}, {"date": "2026-12-15", "semester": "Fall 2026", "period": "Post-Exam (1-2d)", "total_spend": 0.0, "rolling_7d": 1043.4, "food_coffee": 0.0, "delivery_spend": 0.0, "ordered_delivery": 0, "next_course": "None"}], "exams": [{"date": "2026-03-29", "course": "ENS 208", "semester": "Spring 2026", "type": "Midterm 1"}, {"date": "2026-04-04", "course": "IE 303", "semester": "Spring 2026", "type": "Midterm 1"}, {"date": "2026-04-05", "course": "MATH 204", "semester": "Spring 2026", "type": "Midterm 1"}, {"date": "2026-04-05", "course": "MKTG 301", "semester": "Spring 2026", "type": "Midterm 1"}, {"date": "2026-04-08", "course": "DSA 201", "semester": "Spring 2026", "type": "Midterm 1"}, {"date": "2026-04-12", "course": "MATH 203", "semester": "Spring 2026", "type": "Midterm 1"}, {"date": "2026-05-03", "course": "ENS 208", "semester": "Spring 2026", "type": "Midterm 2"}, {"date": "2026-05-09", "course": "MATH 203", "semester": "Spring 2026", "type": "Midterm 2"}, {"date": "2026-05-10", "course": "MATH 204", "semester": "Spring 2026", "type": "Midterm 2"}, {"date": "2026-05-12", "course": "IE 303", "semester": "Spring 2026", "type": "Midterm 2"}, {"date": "2026-05-17", "course": "MKTG 301", "semester": "Spring 2026", "type": "Final"}, {"date": "2026-06-01", "course": "MATH 204", "semester": "Spring 2026", "type": "Final"}, {"date": "2026-06-02", "course": "IE 303", "semester": "Spring 2026", "type": "Final"}, {"date": "2026-06-03", "course": "MATH 203", "semester": "Spring 2026", "type": "Final"}, {"date": "2026-06-05", "course": "ENS 208", "semester": "Spring 2026", "type": "Final"}, {"date": "2026-06-10", "course": "DSA 201", "semester": "Spring 2026", "type": "Final"}, {"date": "2026-11-08", "course": "IE 311", "semester": "Fall 2026", "type": "Midterm 1"}, {"date": "2026-11-15", "course": "DSA 210", "semester": "Fall 2026", "type": "Midterm 1"}, {"date": "2026-11-21", "course": "ACC 201", "semester": "Fall 2026", "type": "Midterm 1"}, {"date": "2026-11-28", "course": "IE 404", "semester": "Fall 2026", "type": "Midterm 1"}, {"date": "2026-11-28", "course": "MATH 306", "semester": "Fall 2026", "type": "Midterm 1"}, {"date": "2026-12-13", "course": "IE 311", "semester": "Fall 2026", "type": "Midterm 2"}], "periods": [{"period": "Normal Semester", "days": 90, "mean_spend": 961.5, "median_spend": 796.5, "food_coffee": 525.6, "delivery_rate": 36.7}, {"period": "Pre-Exam (4-7d)", "days": 34, "mean_spend": 1161.2, "median_spend": 1050.6, "food_coffee": 632.0, "delivery_rate": 47.1}, {"period": "Pre-Exam (1-3d)", "days": 43, "mean_spend": 1473.7, "median_spend": 1095.0, "food_coffee": 677.7, "delivery_rate": 53.5}, {"period": "Exam Day", "days": 20, "mean_spend": 1370.2, "median_spend": 1266.3, "food_coffee": 623.2, "delivery_rate": 45.0}, {"period": "Post-Exam (1-2d)", "days": 8, "mean_spend": 1008.8, "median_spend": 841.2, "food_coffee": 435.0, "delivery_rate": 25.0}], "categories": [{"category": "Other", "exam_avg": 505.8, "normal_avg": 341.6}, {"category": "Food Delivery", "exam_avg": 282.8, "normal_avg": 184.2}, {"category": "Campus Food & Coffee", "exam_avg": 287.5, "normal_avg": 190.0}, {"category": "Groceries & Market", "exam_avg": 96.1, "normal_avg": 58.7}, {"category": "Dining & Cafes", "exam_avg": 80.2, "normal_avg": 144.0}, {"category": "Transport & Shuttle", "exam_avg": 90.5, "normal_avg": 46.7}], "hourly": [{"hour": 0, "label": "00:00", "exam_pct": 1.06, "normal_pct": 2.45}, {"hour": 1, "label": "01:00", "exam_pct": 1.59, "normal_pct": 1.75}, {"hour": 2, "label": "02:00", "exam_pct": 0.26, "normal_pct": 1.75}, {"hour": 3, "label": "03:00", "exam_pct": 0.0, "normal_pct": 0.0}, {"hour": 4, "label": "04:00", "exam_pct": 0.0, "normal_pct": 0.0}, {"hour": 5, "label": "05:00", "exam_pct": 0.0, "normal_pct": 0.0}, {"hour": 6, "label": "06:00", "exam_pct": 0.26, "normal_pct": 0.0}, {"hour": 7, "label": "07:00", "exam_pct": 0.26, "normal_pct": 0.0}, {"hour": 8, "label": "08:00", "exam_pct": 1.85, "normal_pct": 1.05}, {"hour": 9, "label": "09:00", "exam_pct": 5.29, "normal_pct": 1.75}, {"hour": 10, "label": "10:00", "exam_pct": 8.73, "normal_pct": 3.85}, {"hour": 11, "label": "11:00", "exam_pct": 4.5, "normal_pct": 4.55}, {"hour": 12, "label": "12:00", "exam_pct": 4.5, "normal_pct": 6.99}, {"hour": 13, "label": "13:00", "exam_pct": 6.61, "normal_pct": 6.29}, {"hour": 14, "label": "14:00", "exam_pct": 6.88, "normal_pct": 8.04}, {"hour": 15, "label": "15:00", "exam_pct": 5.03, "normal_pct": 5.59}, {"hour": 16, "label": "16:00", "exam_pct": 6.08, "normal_pct": 8.39}, {"hour": 17, "label": "17:00", "exam_pct": 8.99, "normal_pct": 9.09}, {"hour": 18, "label": "18:00", "exam_pct": 7.41, "normal_pct": 11.54}, {"hour": 19, "label": "19:00", "exam_pct": 7.67, "normal_pct": 8.04}, {"hour": 20, "label": "20:00", "exam_pct": 5.03, "normal_pct": 3.85}, {"hour": 21, "label": "21:00", "exam_pct": 5.82, "normal_pct": 7.69}, {"hour": 22, "label": "22:00", "exam_pct": 6.35, "normal_pct": 4.55}, {"hour": 23, "label": "23:00", "exam_pct": 5.82, "normal_pct": 2.8}], "courses": [{"label": "ENS 208 (MT1)", "date": "2026-03-29", "semester": "Spring 2026", "is_double": false, "avg_total": 1713.8, "avg_food": 394.0, "delivery_days": 0, "window_days": 4}, {"label": "IE 303 (MT1)", "date": "2026-04-04", "semester": "Spring 2026", "is_double": false, "avg_total": 1336.8, "avg_food": 1036.7, "delivery_days": 2, "window_days": 4}, {"label": "MATH 204 + MKTG 301 (MT1)", "date": "2026-04-05", "semester": "Spring 2026", "is_double": true, "avg_total": 1466.9, "avg_food": 852.5, "delivery_days": 1, "window_days": 4}, {"label": "DSA 201 (MT1)", "date": "2026-04-08", "semester": "Spring 2026", "is_double": false, "avg_total": 1236.6, "avg_food": 719.0, "delivery_days": 2, "window_days": 4}, {"label": "MATH 203 (MT1)", "date": "2026-04-12", "semester": "Spring 2026", "is_double": false, "avg_total": 1165.9, "avg_food": 711.8, "delivery_days": 3, "window_days": 4}, {"label": "ENS 208 (MT2)", "date": "2026-05-03", "semester": "Spring 2026", "is_double": false, "avg_total": 1669.1, "avg_food": 736.0, "delivery_days": 2, "window_days": 4}, {"label": "MATH 203 (MT2)", "date": "2026-05-09", "semester": "Spring 2026", "is_double": false, "avg_total": 971.5, "avg_food": 607.2, "delivery_days": 0, "window_days": 4}, {"label": "MATH 204 (MT2)", "date": "2026-05-10", "semester": "Spring 2026", "is_double": false, "avg_total": 1089.2, "avg_food": 595.8, "delivery_days": 1, "window_days": 4}, {"label": "IE 303 (MT2)", "date": "2026-05-12", "semester": "Spring 2026", "is_double": false, "avg_total": 1435.2, "avg_food": 698.8, "delivery_days": 1, "window_days": 4}, {"label": "MKTG 301 (Final)", "date": "2026-05-17", "semester": "Spring 2026", "is_double": false, "avg_total": 1670.9, "avg_food": 1200.2, "delivery_days": 1, "window_days": 4}, {"label": "MATH 204 (Final)", "date": "2026-06-01", "semester": "Spring 2026", "is_double": false, "avg_total": 1825.3, "avg_food": 626.5, "delivery_days": 1, "window_days": 4}, {"label": "IE 303 (Final)", "date": "2026-06-02", "semester": "Spring 2026", "is_double": false, "avg_total": 1683.5, "avg_food": 473.9, "delivery_days": 0, "window_days": 4}, {"label": "MATH 203 (Final)", "date": "2026-06-03", "semester": "Spring 2026", "is_double": false, "avg_total": 1791.0, "avg_food": 601.9, "delivery_days": 0, "window_days": 4}, {"label": "ENS 208 (Final)", "date": "2026-06-05", "semester": "Spring 2026", "is_double": false, "avg_total": 985.7, "avg_food": 571.0, "delivery_days": 2, "window_days": 4}, {"label": "DSA 201 (Final)", "date": "2026-06-10", "semester": "Spring 2026", "is_double": false, "avg_total": 532.0, "avg_food": 397.7, "delivery_days": 3, "window_days": 4}, {"label": "IE 311 (MT1)", "date": "2026-11-08", "semester": "Fall 2026", "is_double": false, "avg_total": 1432.7, "avg_food": 764.8, "delivery_days": 4, "window_days": 4}, {"label": "DSA 210 (MT1)", "date": "2026-11-15", "semester": "Fall 2026", "is_double": false, "avg_total": 1900.8, "avg_food": 432.7, "delivery_days": 2, "window_days": 4}, {"label": "ACC 201 (MT1)", "date": "2026-11-21", "semester": "Fall 2026", "is_double": false, "avg_total": 2447.3, "avg_food": 777.9, "delivery_days": 4, "window_days": 4}, {"label": "IE 404 + MATH 306 (MT1)", "date": "2026-11-28", "semester": "Fall 2026", "is_double": true, "avg_total": 1664.7, "avg_food": 433.4, "delivery_days": 2, "window_days": 4}, {"label": "IE 311 (MT2)", "date": "2026-12-13", "semester": "Fall 2026", "is_double": false, "avg_total": 993.9, "avg_food": 499.8, "delivery_days": 3, "window_days": 4}], "model": {"features": ["is_exam_window_7d", "is_exam_day", "num_exams_today", "has_final_today", "days_to_next_exam_clean", "days_since_last_exam_clean", "exams_in_next_3d", "exams_in_next_7d", "is_post_exam_2d", "is_weekend", "is_fall_2026", "prev_day_spend", "prev_day_food_spend", "rolling_7d_spend", "rolling_7d_delivery_rate", "dow_Monday", "dow_Saturday", "dow_Sunday", "dow_Thursday", "dow_Tuesday", "dow_Wednesday"], "means": [0.497436, 0.102564, 0.112821, 0.030769, 11.374359, 16.405128, 0.338462, 0.789744, 0.174359, 0.282051, 0.410256, 1160.075641, 588.215077, 1160.760478, 0.4079, 0.148718, 0.138462, 0.14359, 0.138462, 0.148718, 0.14359], "scales": [0.499993, 0.303389, 0.347282, 0.172692, 10.502667, 12.513991, 0.64713, 1.048514, 0.379418, 0.449998, 0.49188, 963.140692, 486.317292, 424.033206, 0.249284, 0.35581, 0.345384, 0.350673, 0.345384, 0.35581, 0.350673], "coefs": [0.17088, -0.008054, -0.007883, -0.045304, -0.184633, -0.688182, -0.367927, 0.058609, -0.260389, -0.062736, 0.52571, -0.216071, -0.151, -0.014, -0.063641, -0.164044, 0.146561, -0.224856, 0.014883, -0.15686, -0.075979], "intercept": -0.354459, "medians": {"is_exam_window_7d": 0.0, "is_exam_day": 0.0, "num_exams_today": 0.0, "has_final_today": 0.0, "days_to_next_exam_clean": 8.0, "days_since_last_exam_clean": 13.0, "exams_in_next_3d": 0.0, "exams_in_next_7d": 0.0, "is_post_exam_2d": 0.0, "is_weekend": 0.0, "is_fall_2026": 0.0, "prev_day_spend": 1015.0, "prev_day_food_spend": 550.0, "rolling_7d_spend": 1213.6643, "rolling_7d_delivery_rate": 0.4286, "dow_Monday": 0.0, "dow_Saturday": 0.0, "dow_Sunday": 0.0, "dow_Thursday": 0.0, "dow_Tuesday": 0.0, "dow_Wednesday": 0.0}, "presets": {"chill": {"sem": 0, "dow": "Sunday", "days": 20, "ex7": 0, "rate": 20, "spend": 600}, "crunch": {"sem": 1, "dow": "Wednesday", "days": 2, "ex7": 2, "rate": 60, "spend": 1400}, "panic": {"sem": 1, "dow": "Saturday", "days": 1, "ex7": 4, "rate": 80, "spend": 1900}}}};
+    const plotCfg = { responsive: true, displayModeBar: false };
+
+    function setActive(containerId, btn, cls) {
+      const c = cls || "filter-btn";
+      document.querySelectorAll("#" + containerId + " ." + c).forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+    }
+
+    function renderTimeline(sem, btn) {
+      setActive("sem-buttons", btn);
+      const rows = sem === "All" ? DATA.daily : DATA.daily.filter(d => d.semester === sem);
+      const exRows = sem === "All" ? DATA.exams : DATA.exams.filter(e => e.semester === sem);
+
+      const barTrace = {
+        x: rows.map(d => d.date),
+        y: rows.map(d => d.total_spend),
+        type: "bar",
+        name: "Daily Spend (TL)",
+        marker: { color: "rgba(37, 99, 235, 0.35)" },
+        customdata: rows.map(d => [d.period, d.food_coffee, d.delivery_spend, d.ordered_delivery ? "Yes" : "No", d.next_course]),
+        hovertemplate: "<b>%{x}</b><br>Total: %{y:.0f} TL<br>Period: %{customdata[0]}<br>Food/Coffee: %{customdata[1]:.0f} TL<br>Delivery: %{customdata[2]:.0f} TL (%{customdata[3]})<br>Next Exam: %{customdata[4]}<extra></extra>"
+      };
+
+      const lineTrace = {
+        x: rows.map(d => d.date),
+        y: rows.map(d => d.rolling_7d),
+        type: "scatter",
+        mode: "lines",
+        name: "7-Day Rolling Avg",
+        line: { color: "#1d4ed8", width: 2.5 },
+        hovertemplate: "7d Avg: %{y:.0f} TL<extra></extra>"
+      };
+
+      const shapes = exRows.map(e => ({
+        type: "line",
+        x0: e.date, x1: e.date,
+        y0: 0, y1: 1, yref: "paper",
+        line: { color: "rgba(220, 38, 38, 0.55)", width: 1.2, dash: "dot" }
+      }));
+
+      Plotly.newPlot("timeline-chart", [barTrace, lineTrace], {
+        margin: { t: 10, r: 16, b: 42, l: 64 },
+        yaxis: { title: "TL / Day", gridcolor: "#f1f5f9", automargin: true },
+        xaxis: { gridcolor: "#f1f5f9", automargin: true },
+        legend: { orientation: "h", y: 1.12 },
+        shapes: shapes,
+        paper_bgcolor: "rgba(0,0,0,0)",
+        plot_bgcolor: "rgba(0,0,0,0)"
+      }, plotCfg);
+    }
+
+    function renderPeriods(key, label, btn) {
+      setActive("period-buttons", btn);
+      const colors = ["#94a3b8", "#60a5fa", "#2563eb", "#ea580c", "#cbd5e1"];
+      const trace = {
+        x: DATA.periods.map(p => p.period),
+        y: DATA.periods.map(p => p[key]),
+        type: "bar",
+        marker: { color: colors },
+        text: DATA.periods.map(p => key === "delivery_rate" ? p[key].toFixed(1) + "%" : p[key].toFixed(0)),
+        textposition: "outside",
+        hovertemplate: "<b>%{x}</b><br>" + label + ": %{y}<extra></extra>"
+      };
+      const maxVal = Math.max(...DATA.periods.map(p => p[key]));
+      Plotly.newPlot("period-chart", [trace], {
+        margin: { t: 22, r: 16, b: 82, l: 68 },
+        yaxis: { title: label, range: [0, maxVal * 1.2], gridcolor: "#f1f5f9", automargin: true },
+        xaxis: { tickangle: -18, automargin: true },
+        paper_bgcolor: "rgba(0,0,0,0)",
+        plot_bgcolor: "rgba(0,0,0,0)"
+      }, plotCfg);
+    }
+
+    function renderCategories() {
+      const cats = [...DATA.categories].reverse();
+      const t1 = {
+        y: cats.map(c => c.category),
+        x: cats.map(c => c.normal_avg),
+        name: "Normal Days",
+        type: "bar",
+        orientation: "h",
+        marker: { color: "#94a3b8" },
+        hovertemplate: "%{y}<br>Normal: %{x:.1f} TL/day<extra></extra>"
+      };
+      const t2 = {
+        y: cats.map(c => c.category),
+        x: cats.map(c => c.exam_avg),
+        name: "Exam Window (0-7d)",
+        type: "bar",
+        orientation: "h",
+        marker: { color: "#2563eb" },
+        hovertemplate: "%{y}<br>Exam Window: %{x:.1f} TL/day<extra></extra>"
+      };
+      Plotly.newPlot("category-chart", [t1, t2], {
+        barmode: "group",
+        margin: { t: 10, r: 20, b: 44, l: 155 },
+        xaxis: { title: "Avg Daily Spend (TL)", gridcolor: "#f1f5f9", automargin: true },
+        yaxis: { automargin: true },
+        legend: { orientation: "h", y: 1.12 },
+        paper_bgcolor: "rgba(0,0,0,0)",
+        plot_bgcolor: "rgba(0,0,0,0)"
+      }, plotCfg);
+    }
+
+    function renderCourses(key, label, btn) {
+      setActive("course-buttons", btn);
+      const top = [...DATA.courses].sort((a, b) => b[key] - a[key]).slice(0, 10).reverse();
+      const trace = {
+        y: top.map(c => c.label),
+        x: top.map(c => c[key]),
+        type: "bar",
+        orientation: "h",
+        marker: { color: top.map(c => c.is_double ? "#ea580c" : "#2563eb") },
+        text: top.map(c => c[key].toFixed(0) + " TL"),
+        textposition: "outside",
+        customdata: top.map(c => [c.date, c.semester, c.avg_total, c.avg_food, c.delivery_days, c.window_days]),
+        hovertemplate: "<b>%{y}</b><br>Exam Date: %{customdata[0]} (%{customdata[1]})<br>Avg Total: %{customdata[2]:.0f} TL/day<br>Avg Food/Coffee: %{customdata[3]:.0f} TL/day<br>Delivery Days: %{customdata[4]}/%{customdata[5]}<extra></extra>"
+      };
+      const maxVal = Math.max(...top.map(c => c[key]));
+      Plotly.newPlot("course-chart", [trace], {
+        margin: { t: 10, r: 58, b: 44, l: 175 },
+        xaxis: { title: label, range: [0, maxVal * 1.22], gridcolor: "#f1f5f9", automargin: true },
+        yaxis: { automargin: true },
+        paper_bgcolor: "rgba(0,0,0,0)",
+        plot_bgcolor: "rgba(0,0,0,0)"
+      }, plotCfg);
+    }
+
+    function renderHourly() {
+      const hours = DATA.hourly.map(h => h.hour);
+      const tNorm = {
+        x: hours,
+        y: DATA.hourly.map(h => h.normal_pct),
+        name: "Normal Days",
+        type: "scatter",
+        mode: "lines+markers",
+        line: { color: "#94a3b8", width: 2 },
+        marker: { size: 5 },
+        hovertemplate: "%{x:02d}:00<br>Normal: %{y:.1f}%<extra></extra>"
+      };
+      const tExam = {
+        x: hours,
+        y: DATA.hourly.map(h => h.exam_pct),
+        name: "Exam Window",
+        type: "scatter",
+        mode: "lines+markers",
+        line: { color: "#2563eb", width: 2.5 },
+        marker: { size: 6 },
+        hovertemplate: "%{x:02d}:00<br>Exam Window: %{y:.1f}%<extra></extra>"
+      };
+      const h10 = DATA.hourly.find(h => h.hour === 10);
+      Plotly.newPlot("hourly-chart", [tNorm, tExam], {
+        margin: { t: 18, r: 16, b: 46, l: 58 },
+        xaxis: { title: "Hour of Day (0-23)", dtick: 3, range: [-0.3, 23.3], gridcolor: "#f1f5f9", automargin: true },
+        yaxis: { title: "Share of Transactions (%)", gridcolor: "#f1f5f9", automargin: true },
+        legend: { orientation: "h", y: 1.12 },
+        shapes: [
+          { type: "rect", x0: -0.3, x1: 4.5, y0: 0, y1: 1, yref: "paper", fillcolor: "rgba(148, 163, 184, 0.14)", line: { width: 0 } },
+          { type: "rect", x0: 21.5, x1: 23.3, y0: 0, y1: 1, yref: "paper", fillcolor: "rgba(148, 163, 184, 0.14)", line: { width: 0 } }
+        ],
+        annotations: [
+          { x: 10, y: h10.exam_pct, text: "10:00 AM jump (8.7%)", showarrow: true, arrowhead: 2, ax: 45, ay: -28, font: { size: 11, color: "#1d4ed8" } }
+        ],
+        paper_bgcolor: "rgba(0,0,0,0)",
+        plot_bgcolor: "rgba(0,0,0,0)"
+      }, plotCfg);
+    }
+
+    function renderAblation() {
+      const models = ["Logistic Regression", "Random Forest"];
+      Plotly.newPlot("ablation-chart", [
+        { x: models, y: [0.597, 0.587], name: "Calendar + Lag Only", type: "bar", marker: { color: "#94a3b8" }, text: ["0.597", "0.587"], textposition: "outside" },
+        { x: models, y: [0.626, 0.614], name: "+ Exam Features", type: "bar", marker: { color: "#2563eb" }, text: ["0.626", "0.614"], textposition: "outside" }
+      ], {
+        barmode: "group",
+        margin: { t: 20, r: 16, b: 42, l: 62 },
+        yaxis: { title: "5-Fold CV ROC-AUC", range: [0.45, 0.72], gridcolor: "#f1f5f9", automargin: true },
+        xaxis: { automargin: true },
+        shapes: [{ type: "line", x0: -0.5, x1: 1.5, y0: 0.5, y1: 0.5, line: { color: "#64748b", width: 1, dash: "dash" } }],
+        legend: { orientation: "h", y: 1.14 },
+        paper_bgcolor: "rgba(0,0,0,0)",
+        plot_bgcolor: "rgba(0,0,0,0)"
+      }, plotCfg);
+    }
+
+    function applyPreset(name, btn) {
+      setActive("preset-buttons", btn, "preset-btn");
+      const p = DATA.model.presets[name];
+      document.getElementById("sim-sem").value = String(p.sem);
+      document.getElementById("sim-dow").value = p.dow;
+      document.getElementById("sim-days").value = String(p.days);
+      document.getElementById("sim-ex7").value = String(p.ex7);
+      document.getElementById("sim-rate").value = String(p.rate);
+      document.getElementById("sim-spend").value = String(p.spend);
+      updateSim();
+    }
+
+    function updateSim() {
+      const m = DATA.model;
+      const isFall = Number(document.getElementById("sim-sem").value);
+      const dow = document.getElementById("sim-dow").value;
+      const daysTo = Number(document.getElementById("sim-days").value);
+      const ex7 = Number(document.getElementById("sim-ex7").value);
+      const rate7 = Number(document.getElementById("sim-rate").value) / 100.0;
+      const spend7 = Number(document.getElementById("sim-spend").value);
+
+      document.getElementById("val-days").textContent = daysTo + "d";
+      document.getElementById("val-ex7").textContent = ex7;
+      document.getElementById("val-rate").textContent = Math.round(rate7 * 100) + "%";
+      document.getElementById("val-spend").textContent = spend7.toLocaleString() + " TL";
+
+      const vals = Object.assign({}, m.medians);
+      vals["is_exam_window_7d"] = daysTo <= 7 ? 1 : 0;
+      vals["is_exam_day"] = daysTo === 0 ? 1 : 0;
+      vals["num_exams_today"] = daysTo === 0 ? 1 : 0;
+      vals["has_final_today"] = 0;
+      vals["days_to_next_exam_clean"] = daysTo;
+      vals["exams_in_next_7d"] = daysTo <= 7 ? Math.max(1, ex7) : 0;
+      vals["exams_in_next_3d"] = daysTo <= 3 ? Math.min(vals["exams_in_next_7d"], 2) : 0;
+      vals["is_post_exam_2d"] = 0;
+      vals["is_weekend"] = (dow === "Saturday" || dow === "Sunday") ? 1 : 0;
+      vals["is_fall_2026"] = isFall;
+      vals["rolling_7d_delivery_rate"] = rate7;
+      vals["rolling_7d_spend"] = spend7;
+
+      m.features.forEach(f => {
+        if (f.startsWith("dow_")) {
+          vals[f] = f === ("dow_" + dow) ? 1.0 : 0.0;
+        }
+      });
+
+      let z = m.intercept;
+      for (let i = 0; i < m.features.length; i++) {
+        const fname = m.features[i];
+        const scaled = (vals[fname] - m.means[i]) / m.scales[i];
+        z += scaled * m.coefs[i];
+      }
+      const prob = 1.0 / (1.0 + Math.exp(-z));
+      const pct = Math.round(prob * 100);
+      document.getElementById("sim-prob").textContent = pct + "%";
+      document.getElementById("sim-bar").style.width = pct + "%";
+      const box = document.getElementById("sim-box");
+      if (pct >= 50) {
+        box.classList.add("high");
+        document.getElementById("sim-verdict").textContent = "High delivery risk - Trendyol/Getir territory (baseline is 42.6%)";
+      } else {
+        box.classList.remove("high");
+        document.getElementById("sim-verdict").textContent = "Calm day - probably skipping delivery (baseline is 42.6%)";
+      }
+    }
+
+    renderTimeline("All", document.querySelector("#sem-buttons .filter-btn"));
+    renderPeriods("mean_spend", "Mean Daily Spend (TL)", document.querySelector("#period-buttons .filter-btn"));
+    renderCategories();
+    renderCourses("avg_total", "Avg Daily Total Spend (TL)", document.querySelector("#course-buttons .filter-btn"));
+    renderHourly();
+    renderAblation();
+    applyPreset("crunch", document.querySelectorAll("#preset-buttons .preset-btn")[1]);
+  </script>
+</body>
+</html>
